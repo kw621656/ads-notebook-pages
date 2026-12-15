@@ -1058,13 +1058,16 @@ function renderHeaderAndAccordion() {
     ? `<span class="stamp-warn">要確認：${escHtml(cleanWarn)}</span>`
     : `<span class="stamp-ok">検：異常なし ✓</span>`;
 
+  const vMonth = parseInt(String(vData.report_date).split("-")[1], 10);
+  const mMonth = parseInt(String(mData.report_date).split("-")[1], 10);
+
   document.getElementById("client-accordion-inner").innerHTML = `
     <button type="button" class="client-opt ${isV24 ? 'is-current-v24' : ''}" onclick="selectClient('vision24')">
       <div class="opt-left">
         <div class="opt-book-icon book-v24">V24</div>
         <div>
           <div class="opt-title">${escHtml(vData.client_name)} 広告ノート</div>
-          <div class="opt-sub num">${vData.report_date_jp} 費用 ${fmtYen(vData.yesterday.spend)} ／ 12月CV ${fmtNum(vData.mtd_dec.cv)}件</div>
+          <div class="opt-sub num">${vData.report_date_jp} 費用 ${fmtYen(vData.yesterday.spend)} ／ ${vMonth}月CV ${fmtNum(vData.mtd_dec.cv)}件</div>
         </div>
       </div>
       <span class="opt-badge">${isV24 ? '開いています' : 'ひらく →'}</span>
@@ -1074,7 +1077,7 @@ function renderHeaderAndAccordion() {
         <div class="opt-book-icon book-mur">歯科</div>
         <div>
           <div class="opt-title">${escHtml(mData.client_name)} 広告ノート</div>
-          <div class="opt-sub num">${mData.report_date_jp} 費用 ${fmtYen(mData.yesterday.spend)} ／ 12月CV ${fmtNum(mData.mtd_dec.cv)}件</div>
+          <div class="opt-sub num">${mData.report_date_jp} 費用 ${fmtYen(mData.yesterday.spend)} ／ ${mMonth}月CV ${fmtNum(mData.mtd_dec.cv)}件</div>
         </div>
       </div>
       <span class="opt-badge">${!isV24 ? '開いています' : 'ひらく →'}</span>
@@ -1090,6 +1093,7 @@ function renderVision24() {
   const mtd = d.mtd_dec;
   const sec = d.sections;
 
+  const curMNum = parseInt(String(d.report_date).split("-")[1], 10);
   if (activeMode === "daily") {
     const scopePills = ["all", "平尾", "六本松"].map(sc => {
       const lbl = sc === "all" ? "全店計" : sc;
@@ -1146,7 +1150,7 @@ function renderVision24() {
           <div class="nb-kpi-sub">予約 ${fmtNum(y.booking_cv)}件<br/>電話 ${fmtNum(y.phone_cv)}件</div>
         </div>
         <div class="nb-kpi-cell">
-          <div class="nb-kpi-label"><span>12月累計</span><span>基準 ${redCircle(mtd.clear_ratio+'倍')}</span></div>
+          <div class="nb-kpi-label"><span>${curMNum}月累計</span><span>基準 ${redCircle(mtd.clear_ratio+'倍')}</span></div>
           <div class="nb-kpi-val">${fmtYen(mtd.spend)}</div>
           <div class="nb-kpi-sub">本命CV <span class="hl-mint">${fmtNum(mtd.cv)}件</span><br/>（最低基準 ${mtd.min_req_cv}件）</div>
         </div>
@@ -1254,24 +1258,20 @@ function renderVision24() {
         </tr>`;
     }).join("");
 
-    const summaryBullets = st.monthKey === "mtd_dec"
-      ? `<ul class="nb-bullets">
-           <li>12/1〜14累計で広告費 <strong>${fmtYen(m.spend)}</strong> に対し、本命CV <span class="hl-mint">${fmtNum(m.cv)}件</span> を獲得。</li>
-           <li>内訳は「予約 ${fmtNum(m.booking_cv)}件・電話 ${fmtNum(m.phone_cv)}件」。</li>
-           <li>許容CPA ¥20,000基準（最低 ${m.min_req_cv}件）の ${redCircle(m.clear_ratio+'倍')} で順調に推移。</li>
-         </ul>`
-      : `<ul class="nb-bullets">
-           <li>11月通月で広告費 <strong>${fmtYen(m.spend)}</strong>（月予算60万円枠内）で着地。</li>
-           <li>本命CV <span class="hl-mint">${fmtNum(m.cv)}件</span>（予約 ${fmtNum(m.booking_cv)}件・電話 ${fmtNum(m.phone_cv)}件）を獲得。</li>
-           <li>最低基準 ${m.min_req_cv}件に対し ${redCircle(m.clear_ratio+'倍')}（実績CPA ${cpaTxt}）を達成。</li>
-         </ul>`;
+    const curTabLbl = d.mtd_dec.short_tab || `${curMNum}月度`;
+    const prevTabLbl = d.nov_full.short_tab || "前月確定";
+    const summaryBullets = `<ul class="nb-bullets">
+      <li>期間累計（${escHtml(m.period)}）で広告費 <strong>${fmtYen(m.spend)}</strong> に対し、本命CV <span class="hl-mint">${fmtNum(m.cv)}件</span> を獲得。</li>
+      <li>内訳は「予約 ${fmtNum(m.booking_cv)}件・電話 ${fmtNum(m.phone_cv)}件」。</li>
+      <li>許容CPA ¥20,000基準（最低 ${m.min_req_cv}件）の ${redCircle(m.clear_ratio+'倍')}（実績CPA ${cpaTxt}）で推移。</li>
+    </ul>`;
 
     document.getElementById("main-body").innerHTML = `
       <div class="nb-sec-head" style="margin-bottom:12px">
         <span class="washi-title">${escHtml(m.label)}</span>
         <div class="scope-pills">
-          <button class="scope-pill ${st.monthKey==='mtd_dec'?'active':''}" onclick="state.vision24.monthKey='mtd_dec';state.vision24.idxMonth=ALL_DATA.vision24.mtd_dec.daily.length-1;renderVision24()">12月度（途中）</button>
-          <button class="scope-pill ${st.monthKey==='nov_full'?'active':''}" onclick="state.vision24.monthKey='nov_full';state.vision24.idxMonth=ALL_DATA.vision24.nov_full.daily.length-1;renderVision24()">11月度（月末サンプル）</button>
+          <button class="scope-pill ${st.monthKey==='mtd_dec'?'active':''}" onclick="state.vision24.monthKey='mtd_dec';state.vision24.idxMonth=ALL_DATA.vision24.mtd_dec.daily.length-1;renderVision24()">${escHtml(curTabLbl)}</button>
+          <button class="scope-pill ${st.monthKey==='nov_full'?'active':''}" onclick="state.vision24.monthKey='nov_full';state.vision24.idxMonth=ALL_DATA.vision24.nov_full.daily.length-1;renderVision24()">${escHtml(prevTabLbl)}</button>
         </div>
       </div>
 
@@ -1364,6 +1364,7 @@ function renderMuratsu() {
   const mtd = d.mtd_dec;
   const sec = d.sections;
 
+  const curMNum = parseInt(String(d.report_date).split("-")[1], 10);
   if (activeMode === "daily") {
     const scopeList = [["all","福岡計"],["矯正","矯正"],["審美セラミック","審美"],["ホワイトニング","ホワイトニング"],["iki","別枠:壱岐対馬"]];
     const scopePills = scopeList.map(([sc, lbl]) =>
@@ -1447,7 +1448,7 @@ function renderMuratsu() {
           <div class="nb-kpi-sub">予約 ${fmtNum(y.web_cv)}・電話 ${fmtNum(y.tel_cv)}<br/>LINE ${fmtNum(y.line_cv)}</div>
         </div>
         <div class="nb-kpi-cell">
-          <div class="nb-kpi-label"><span>12月累計</span><span>CV ${redCircle(fmtNum(mtd.cv)+'件')}</span></div>
+          <div class="nb-kpi-label"><span>${curMNum}月累計</span><span>CV ${redCircle(fmtNum(mtd.cv)+'件')}</span></div>
           <div class="nb-kpi-val">${fmtYen(mtd.spend)}</div>
           <div class="nb-kpi-sub">予算消化 G ${mtd.google_budget_pct}%<br/>Meta ${mtd.meta_budget_pct}%（各枠80万）</div>
         </div>
@@ -1567,24 +1568,20 @@ function renderMuratsu() {
         </tr>`;
     }).join("");
 
-    const summaryBullets = st.monthKey === "mtd_dec"
-      ? `<ul class="nb-bullets">
-           <li>12/1〜14累計で福岡広告費 <strong>${fmtYen(m.spend)}</strong>（予算消化 G ${m.google_budget_pct}%・M ${m.meta_budget_pct}%）。</li>
-           <li>院新設CVは合計 ${redCircle(fmtNum(m.cv)+'件')}（予約 ${fmtNum(m.web_cv)}・電話 ${fmtNum(m.tel_cv)}・LINE ${fmtNum(m.line_cv)}）。</li>
-           <li>12/14午後の上限CPC ¥2,500設定以降、<span class="hl-mint">超高単価クリックは0回に抑制</span>。</li>
-         </ul>`
-      : `<ul class="nb-bullets">
-           <li>11/16自社切替〜11/30（15日間）で福岡広告費 <strong>${fmtYen(m.spend)}</strong> を消化。</li>
-           <li>院新設CVは合計 ${redCircle(fmtNum(m.cv)+'件')}（予約 ${fmtNum(m.web_cv)}・電話 ${fmtNum(m.tel_cv)}・LINE ${fmtNum(m.line_cv)}）。</li>
-           <li>新GTM・GA4・院所有ピクセル基盤への移行を完了。</li>
-         </ul>`;
+    const curTabLbl = d.mtd_dec.short_tab || `${curMNum}月度`;
+    const prevTabLbl = d.nov_inhouse.short_tab || "前月確定";
+    const summaryBullets = `<ul class="nb-bullets">
+      <li>期間累計（${escHtml(m.period)}）で福岡広告費 <strong>${fmtYen(m.spend)}</strong>（予算消化 G ${m.google_budget_pct}%・M ${m.meta_budget_pct}%）。</li>
+      <li>院新設CVは合計 ${redCircle(fmtNum(m.cv)+'件')}（予約 ${fmtNum(m.web_cv)}・電話 ${fmtNum(m.tel_cv)}・LINE ${fmtNum(m.line_cv)}）。</li>
+      <li>検索語句の品質管理および自動入札の安定推移を継続確認。</li>
+    </ul>`;
 
     document.getElementById("main-body").innerHTML = `
       <div class="nb-sec-head" style="margin-bottom:12px">
         <span class="washi-title">${escHtml(m.label)}</span>
         <div class="scope-pills">
-          <button class="scope-pill ${st.monthKey==='mtd_dec'?'active':''}" onclick="state.muratsu.monthKey='mtd_dec';state.muratsu.idxMonth=ALL_DATA.muratsu.mtd_dec.daily.length-1;renderMuratsu()">12月度（途中）</button>
-          <button class="scope-pill ${st.monthKey==='nov_inhouse'?'active':''}" onclick="state.muratsu.monthKey='nov_inhouse';state.muratsu.idxMonth=ALL_DATA.muratsu.nov_inhouse.daily.length-1;renderMuratsu()">11月度（切替後確定）</button>
+          <button class="scope-pill ${st.monthKey==='mtd_dec'?'active':''}" onclick="state.muratsu.monthKey='mtd_dec';state.muratsu.idxMonth=ALL_DATA.muratsu.mtd_dec.daily.length-1;renderMuratsu()">${escHtml(curTabLbl)}</button>
+          <button class="scope-pill ${st.monthKey==='nov_inhouse'?'active':''}" onclick="state.muratsu.monthKey='nov_inhouse';state.muratsu.idxMonth=ALL_DATA.muratsu.nov_inhouse.daily.length-1;renderMuratsu()">${escHtml(prevTabLbl)}</button>
         </div>
       </div>
 
