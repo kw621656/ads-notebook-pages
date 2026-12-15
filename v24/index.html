@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<meta name="referrer" content="no-referrer"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>広告レポートノート</title>
+<style>
+:root {
+  /* 媒体共通: Google=優しめの暖色 / Meta=優しめの寒色 */
+  --google: #e57a44;
+  --google-soft: rgba(229, 122, 68, 0.16);
+  --meta: #4f75dc;
+  --meta-soft: rgba(79, 117, 220, 0.15);
+  --cv: #268c68;
+  --red-pen: #d93829;
+  --red-pen-soft: rgba(217, 56, 41, 0.09);
+
+  /* マイルドライナー風の優しい蛍光ペン4色 */
+  --hl-yellow: rgba(252, 222, 82, 0.62);
+  --hl-sky: rgba(132, 214, 252, 0.55);
+  --hl-coral: rgba(253, 182, 133, 0.55);
+  --hl-mint: rgba(142, 232, 184, 0.55);
+}
+
+/* Vision24: 優しめの黒（チャコールカバー）× 優しめの黄色（クリームノート＆イエロー付箋） */
+body.theme-vision24 {
+  --desk-bg: #ebe5d5;
+  --paper: #fffdf7;
+  --paper-sub: #faf6e8;
+  --rule-line: rgba(180, 166, 130, 0.22);
+  --margin-line: rgba(217, 56, 41, 0.22);
+  --border-ink: #dcd3bc;
+  --ink: #262420;
+  --ink-sub: #59554b;
+  --ink-muted: #7d786b;
+  --cover-bg: #282623;
+  --cover-ink: #faf8f2;
+  --cover-stitch: #f2ca52;
+  --brand-dot: #f2ca52;
+  --tab-inactive-bg: #e5dec9;
+  --tab-inactive-ink: #5c574c;
+  --tab-active-bg: #fae078;
+  --tab-active-ink: #24221e;
+  --sticky-bg: #fef7d6;
+  --sticky-border: #edd77a;
+  --tape-bg: rgba(242, 202, 82, 0.45);
+  --primary-hl: var(--hl-yellow);
+  --chart-sel-band: rgba(250, 218, 78, 0.30);
+  --chart-sel-axis: #282623;
+  --chart-sel-axis-ink: #fde68a;
+  --shelf-bg: #32302b;
+  --shelf-border: #4a473f;
+}
+
+/* むらつ歯科: 優しめの白（ホワイトカバー）× 優しめの水色（アクア罫線ノート＆スカイ付箋） */
+body.theme-muratsu {
+  --desk-bg: #e3eff7;
+  --paper: #ffffff;
+  --paper-sub: #f3f9fd;
+  --rule-line: rgba(125, 185, 222, 0.22);
+  --margin-line: rgba(217, 56, 41, 0.18);
+  --border-ink: #c9e0ef;
+  --ink: #1c313f;
+  --ink-sub: #4c6475;
+  --ink-muted: #708899;
+  --cover-bg: #ffffff;
+  --cover-ink: #1a3547;
+  --cover-stitch: #6bc1ea;
+  --brand-dot: #53b5e6;
+  --tab-inactive-bg: #d6eaf6;
+  --tab-inactive-ink: #496a80;
+  --tab-active-bg: #bce4fa;
+  --tab-active-ink: #123c54;
+  --sticky-bg: #eef8fe;
+  --sticky-border: #abdaf5;
+  --tape-bg: rgba(115, 198, 240, 0.40);
+  --primary-hl: var(--hl-sky);
+  --chart-sel-band: rgba(120, 204, 248, 0.26);
+  --chart-sel-axis: #257db0;
+  --chart-sel-axis-ink: #ffffff;
+  --shelf-bg: #f4faff;
+  --shelf-border: #c5e2f4;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background-color: var(--desk-bg);
+  background-image: radial-gradient(rgba(0,0,0,0.035) 1px, transparent 0);
+  background-size: 16px 16px;
+  color: var(--ink);
+  font-family: "Hiragino Maru Gothic ProN", "UD Digi Kyokasho N-R", "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 16px; line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+/* 蛍光マーカー＆赤ペン装飾パーツ */
+.hl-main {
+  background: linear-gradient(transparent 52%, var(--primary-hl) 52%);
+  padding: 0 3px; border-radius: 2px; font-weight: 700;
+}
+.hl-yellow {
+  background: linear-gradient(transparent 52%, var(--hl-yellow) 52%);
+  padding: 0 3px; border-radius: 2px; font-weight: 700;
+}
+.hl-coral {
+  background: linear-gradient(transparent 52%, var(--hl-coral) 52%);
+  padding: 0 4px; border-radius: 2px; font-weight: 700;
+}
+.hl-mint {
+  background: linear-gradient(transparent 52%, var(--hl-mint) 52%);
+  padding: 0 3px; border-radius: 2px; font-weight: 700;
+}
+
+/* 手書き風 赤ペン丸囲み（SVG二重ループ） */
+.red-loop {
+  position: relative; display: inline-block;
+  padding: 1px 9px 2px; margin: 0 2px;
+  font-weight: 800; color: #b92518;
+  white-space: nowrap;
+}
+.red-loop svg {
+  position: absolute; inset: -4px -5px -4px -5px;
+  width: calc(100% + 10px); height: calc(100% + 8px);
+  pointer-events: none; overflow: visible;
+}
+/* 赤ペン二重下線 */
+.red-under {
+  border-bottom: 2px solid var(--red-pen);
+  box-shadow: 0 2px 0 rgba(217, 56, 41, 0.28);
+  padding-bottom: 1px; font-weight: 700;
+}
+/* 赤ペン手書き添え字メモ */
+.red-note {
+  display: inline-block;
+  color: var(--red-pen);
+  font-size: 13.5px; font-weight: 700;
+  transform: rotate(-1.5deg);
+  margin-left: 6px;
+}
+
+/* Notebook Cover Topbar */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--cover-bg); color: var(--cover-ink);
+  border-bottom: 2.5px dashed var(--cover-stitch);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+body.theme-muratsu .topbar {
+  border-top: 5px solid #6bc1ea;
+}
+.topbar-inner {
+  max-width: 850px; margin: 0 auto; padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.brand-switcher-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  background: rgba(128,128,128,0.13); color: var(--cover-ink);
+  border: 1.5px solid rgba(150,150,150,0.35);
+  padding: 6px 13px; border-radius: 8px;
+  font-size: 16.5px; font-weight: 800; cursor: pointer;
+  font-family: inherit;
+}
+.brand-dot {
+  width: 11px; height: 11px; border-radius: 3px; transform: rotate(45deg);
+  background: var(--brand-dot); flex-shrink: 0;
+}
+.brand-chevron {
+  width: 16px; height: 16px; transition: transform 0.2s ease; flex-shrink: 0;
+}
+.brand-switcher-btn[aria-expanded="true"] .brand-chevron {
+  transform: rotate(180deg);
+}
+
+/* 赤ペン検印風ステータススタンプ */
+.stamp-ok {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 2px solid var(--cv); color: var(--cv); background: rgba(255,255,255,0.92);
+  padding: 2px 9px; border-radius: 6px; font-size: 13px; font-weight: 800;
+  transform: rotate(-1.5deg);
+}
+.stamp-warn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 2px solid var(--red-pen); color: var(--red-pen); background: #fff5f5;
+  padding: 2px 9px; border-radius: 6px; font-size: 13px; font-weight: 800;
+  transform: rotate(-1deg);
+}
+
+/* 左上クリック時のノート切替アコーディオン */
+.client-accordion {
+  max-height: 0; overflow: hidden; opacity: 0;
+  background: var(--shelf-bg);
+  border-top: 0 solid var(--shelf-border);
+  transition: max-height 0.24s ease, opacity 0.18s ease;
+}
+.client-accordion.open {
+  max-height: 300px; opacity: 1; border-top-width: 1px;
+}
+.client-accordion-inner {
+  max-width: 850px; margin: 0 auto; padding: 11px 14px 13px;
+  display: grid; grid-template-columns: 1fr; gap: 9px;
+}
+@media (min-width: 600px) {
+  .client-accordion-inner { grid-template-columns: 1fr 1fr; }
+}
+.client-opt {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 11px 14px; border-radius: 9px; cursor: pointer; text-align: left;
+  background: #fffdf8; color: #1f2937;
+  border: 2px solid #cbd5e1; font-family: inherit;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.08);
+}
+.client-opt.is-current-v24 { border-color: #ecc94b; background: #fefce8; }
+.client-opt.is-current-mur { border-color: #53b5e6; background: #f0f9ff; }
+.opt-book-icon {
+  width: 32px; height: 38px; border-radius: 3px 6px 6px 3px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900;
+}
+.book-v24 { background: #282623; color: #f2ca52; border-left: 5px solid #f2ca52; }
+.book-mur { background: #ffffff; color: #1b6d99; border: 1.5px solid #7cc7ec; border-left: 5px solid #53b5e6; }
+.opt-left { display: flex; align-items: center; gap: 11px; }
+.opt-title { font-size: 15.5px; font-weight: 800; color: #111827; }
+.opt-sub { font-size: 13.5px; color: #4b5563; margin-top: 2px; }
+.opt-badge {
+  font-size: 12.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; white-space: nowrap;
+  background: #e2e8f0; color: #334155;
+}
+.is-current-v24 .opt-badge { background: #282623; color: #fde68a; }
+.is-current-mur .opt-badge { background: #3ca1d6; color: #ffffff; }
+
+/* Notebook Container & Protruding Sticky Index Tabs */
+.notebook-wrap { max-width: 850px; margin: 14px auto 38px; padding: 0 10px; }
+
+.index-tabs {
+  display: flex; gap: 8px; padding-left: 12px; position: relative; z-index: 2;
+}
+.index-tab {
+  border: 1.5px solid var(--border-ink); border-bottom: none;
+  background: var(--tab-inactive-bg); color: var(--tab-inactive-ink);
+  font-family: inherit; font-size: 15px; font-weight: 800;
+  padding: 9px 16px 8px; border-radius: 10px 10px 0 0;
+  cursor: pointer; position: relative; top: 2px;
+  transition: all 0.15s ease;
+}
+.index-tab.active {
+  background: var(--tab-active-bg); color: var(--tab-active-ink);
+  top: 0; padding-bottom: 10px;
+  box-shadow: 0 -2px 5px rgba(0,0,0,0.04);
+}
+
+/* Main Open Notebook Sheet (重ねた紙の影＋上部リング穴＋ノート罫線) */
+.notebook-sheet {
+  position: relative; z-index: 1;
+  background-color: var(--paper);
+  border: 1.5px solid var(--border-ink);
+  border-radius: 4px 12px 12px 4px;
+  box-shadow:
+    0 3px 10px rgba(0,0,0,0.06),
+    4px 4px 0 var(--paper),
+    5px 5px 0 var(--border-ink),
+    8px 8px 0 var(--paper),
+    9px 9px 0 var(--border-ink);
+  padding: 14px 14px 24px;
+}
+@media (min-width: 640px) {
+  .notebook-sheet { padding: 18px 24px 28px; }
+}
+
+/* ノート上端のリング穴 */
+.binder-holes {
+  height: 12px; margin: -4px 4px 12px;
+  background-image: radial-gradient(circle, var(--desk-bg) 4.5px, var(--border-ink) 5px, transparent 5.6px);
+  background-size: 28px 12px;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+
+/* ノート最上段の DATE 欄（当日日付を蛍光マーカーでハイライト！） */
+.page-date-line {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px;
+  padding-bottom: 10px; margin-bottom: 14px;
+  border-bottom: 2px solid var(--border-ink);
+}
+.date-box {
+  font-size: 15px; font-weight: 700; color: var(--ink-sub);
+}
+.date-today-hl {
+  background: linear-gradient(transparent 35%, var(--primary-hl) 35%);
+  padding: 2px 8px; border-radius: 3px;
+  font-size: 16.5px; font-weight: 900; color: var(--ink);
+}
+.page-no { font-size: 13px; color: var(--ink-muted); font-weight: 700; }
+
+/* ノート内のセクション見出し（マステ風ラベル） */
+.nb-sec { margin-bottom: 22px; }
+.nb-sec-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px;
+}
+.washi-title {
+  display: inline-block;
+  background: var(--tab-active-bg); color: var(--tab-active-ink);
+  padding: 4px 13px; border-radius: 3px;
+  font-size: 16px; font-weight: 900;
+  border-left: 4px solid var(--cover-stitch);
+  box-shadow: 1px 1px 0 rgba(0,0,0,0.06);
+}
+
+/* KPI 4マス（ノートの枠線マス目風） */
+.nb-kpi-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  border: 1.5px solid var(--border-ink); border-radius: 8px;
+  background: rgba(255,255,255,0.65); overflow: hidden;
+  margin-bottom: 14px;
+}
+.nb-kpi-cell {
+  padding: 11px 12px;
+  border-bottom: 1px dashed var(--border-ink);
+}
+.nb-kpi-cell:nth-child(odd) { border-right: 1px dashed var(--border-ink); }
+@media (min-width: 680px) {
+  .nb-kpi-grid { grid-template-columns: repeat(4, 1fr); }
+  .nb-kpi-cell { border-bottom: none; border-right: 1px dashed var(--border-ink); }
+  .nb-kpi-cell:last-child { border-right: none; }
+}
+.nb-kpi-label {
+  font-size: 13.5px; font-weight: 700; color: var(--ink-sub);
+  display: flex; justify-content: space-between; align-items: center; gap: 4px; flex-wrap: wrap;
+}
+.nb-kpi-val {
+  font-size: 24px; font-weight: 900; line-height: 1.25; margin-top: 4px; color: var(--ink);
+}
+.nb-kpi-unit { font-size: 14.5px; font-weight: 700; margin-left: 2px; color: var(--ink-sub); }
+.nb-kpi-sub { font-size: 13.5px; color: var(--ink-sub); margin-top: 4px; line-height: 1.45; }
+
+/* マステ付き付箋メモ（単発最高CPCクエリ） */
+.sticky-memo {
+  position: relative;
+  background: var(--sticky-bg);
+  border: 1.5px solid var(--sticky-border);
+  border-radius: 4px 4px 12px 4px;
+  padding: 14px 14px 11px;
+  margin: 14px 0 20px;
+  box-shadow: 2px 3px 6px rgba(0,0,0,0.05);
+}
+/* 上部中央の半透明マスキングテープ */
+.sticky-memo::before {
+  content: "";
+  position: absolute; top: -9px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+  width: 92px; height: 18px;
+  background: var(--tape-bg);
+  border-left: 1px dashed rgba(0,0,0,0.12);
+  border-right: 1px dashed rgba(0,0,0,0.12);
+}
+.sticky-title-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
+  font-size: 15.5px;
+}
+.sticky-tag {
+  font-size: 13.5px; font-weight: 900; color: var(--red-pen);
+  border: 1.5px solid var(--red-pen); background: #ffffff;
+  padding: 1px 8px; border-radius: 4px;
+}
+.sticky-query { font-size: 16.5px; font-weight: 900; color: var(--ink); }
+.sticky-list {
+  margin: 7px 0 0; padding-left: 18px;
+  font-size: 14px; color: var(--ink-sub); line-height: 1.55;
+}
+.sticky-list li { margin-bottom: 2px; }
+
+/* 絞り込みミニ付箋ボタン */
+.scope-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.scope-pill {
+  border: 1.5px solid var(--border-ink); background: var(--paper-sub); color: var(--ink-sub);
+  font-family: inherit; font-size: 14px; font-weight: 700;
+  padding: 5px 11px; border-radius: 6px; cursor: pointer;
+}
+.scope-pill.active {
+  background: var(--chart-sel-axis); color: var(--chart-sel-axis-ink);
+  border-color: var(--chart-sel-axis);
+}
+
+/* チャートエリア（方眼ノート風背景） */
+.graph-pad {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.11) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: 8px; padding: 11px 11px 8px;
+}
+.chart-legend {
+  display: flex; gap: 14px; align-items: center; flex-wrap: wrap;
+  font-size: 13.5px; font-weight: 700; color: var(--ink-sub); margin-bottom: 8px;
+}
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch-g { width: 12px; height: 12px; border-radius: 3px; background: var(--google); display: inline-block; }
+.swatch-m { width: 12px; height: 12px; border-radius: 3px; background: var(--meta); display: inline-block; }
+.swatch-cv { width: 11px; height: 11px; border-radius: 50%; background: var(--cv); display: inline-block; }
+
+.chart-readout {
+  background: var(--paper-sub); border: 1.5px dashed var(--border-ink);
+  border-radius: 7px; padding: 9px 11px; margin-bottom: 8px;
+}
+.ro-head {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px;
+  font-size: 15px;
+}
+.ro-sel-day {
+  font-weight: 900; font-size: 15.5px;
+  background: linear-gradient(transparent 50%, var(--primary-hl) 50%);
+  padding: 0 4px;
+}
+.ro-nums { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 14.5px; color: var(--ink-sub); }
+.ro-nums strong { color: var(--ink); font-weight: 800; }
+.ro-q {
+  margin-top: 6px; padding-top: 5px; border-top: 1px dotted var(--border-ink);
+  font-size: 14px; color: var(--ink); line-height: 1.5;
+}
+
+.svg-wrap { width: 100%; overflow: hidden; user-select: none; }
+.svg-wrap svg { display: block; width: 100%; height: auto; }
+
+/* 店舗・科目別 帳簿風テーブル */
+.unit-ledger + .unit-ledger {
+  margin-top: 16px; padding-top: 14px; border-top: 1.5px dashed var(--border-ink);
+}
+.unit-ledger-head {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px;
+  margin-bottom: 6px;
+}
+.unit-ledger-name {
+  font-size: 16px; font-weight: 900; color: var(--ink);
+  background: linear-gradient(transparent 60%, var(--primary-hl) 60%);
+  padding: 0 4px;
+}
+.unit-ledger-sum { font-size: 14.5px; font-weight: 700; color: var(--ink-sub); }
+
+.nb-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.nb-table th {
+  font-size: 13px; font-weight: 700; color: var(--ink-muted);
+  text-align: right; padding: 4px 0 6px; border-bottom: 1.5px solid var(--border-ink);
+}
+.nb-table th:first-child { text-align: left; }
+.nb-table td {
+  padding: 8px 0; border-bottom: 1px dotted var(--border-ink);
+  text-align: right; vertical-align: middle;
+}
+.nb-table td:first-child { text-align: left; font-weight: 700; }
+.ch-badge { display: inline-flex; align-items: center; gap: 6px; }
+.sub-cpc { font-size: 13.5px; color: var(--ink-muted); margin-left: 4px; }
+.unit-q-memo { font-size: 13.5px; color: var(--ink-sub); padding-top: 6px; line-height: 1.45; }
+
+/* ノート横罫線メモ欄（評価・今後の対応・総評・課題・対策：すべて箇条書き＆改行！） */
+.ruled-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
+@media (min-width: 680px) { .ruled-grid-2 { grid-template-columns: 1fr 1fr; } }
+
+.ruled-grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 20px; }
+@media (min-width: 720px) { .ruled-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+.ruled-note-box {
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    var(--rule-line) 31px,
+    var(--rule-line) 32px
+  );
+  border: 1.5px solid var(--border-ink);
+  border-left: 3.5px double var(--margin-line);
+  border-radius: 6px;
+  padding: 12px 14px 14px;
+}
+.ruled-note-title {
+  font-size: 16px; font-weight: 900; color: var(--ink);
+  margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between;
+}
+.nb-bullets {
+  margin: 0; padding-left: 20px;
+  font-size: 15px; line-height: 1.75; color: var(--ink);
+}
+.nb-bullets li { margin-bottom: 6px; }
+.nb-bullets li:last-child { margin-bottom: 0; }
+
+/* 直近の施策ノート（初期 open・箇条書きでスッキリ読みやすく！） */
+details.nb-drawer {
+  border: 1.5px solid var(--border-ink); border-radius: 8px;
+  background: var(--paper); overflow: hidden; margin-bottom: 16px;
+}
+details.nb-drawer summary {
+  list-style: none; cursor: pointer;
+  background: var(--paper-sub); padding: 12px 15px;
+  font-size: 16px; font-weight: 900; color: var(--ink);
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px dashed var(--border-ink);
+}
+details.nb-drawer summary::-webkit-details-marker { display: none; }
+.drawer-hint { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+details.nb-drawer[open] .drawer-hint::before { content: "▲ たたむ"; }
+details.nb-drawer:not([open]) .drawer-hint::before { content: "▼ ひらく"; }
+
+.nb-action-wrap { padding: 4px 15px 12px; }
+.nb-action-item {
+  padding: 12px 0; border-bottom: 1.5px dashed var(--border-ink);
+}
+.nb-action-item:last-child { border-bottom: none; }
+.nb-act-header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+  font-size: 15.5px; margin-bottom: 6px;
+}
+.nb-act-date {
+  background: var(--tab-active-bg); color: var(--tab-active-ink);
+  font-size: 13.5px; font-weight: 900; padding: 1px 8px; border-radius: 4px;
+}
+.nb-act-target { font-weight: 900; color: var(--ink); }
+.nb-act-detail { font-size: 14.5px; color: var(--ink-sub); font-weight: 700; }
+.nb-impact-bullets {
+  margin: 4px 0 0; padding-left: 22px;
+  font-size: 14.5px; line-height: 1.68; color: var(--ink);
+}
+.nb-impact-bullets li { margin-bottom: 4px; }
+
+details.foot-meta {
+  font-size: 13px; color: var(--ink-muted); line-height: 1.55; margin-top: 12px; padding: 0 4px;
+}
+details.foot-meta summary { cursor: pointer; font-weight: 700; }
+</style>
+</head>
+<body class="theme-vision24">
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" id="brand-switcher-btn" class="brand-switcher-btn" aria-expanded="false" onclick="toggleClientAccordion(event)">
+      <span class="brand-dot"></span>
+      <span id="brand-name-text">広告レポートノート</span>
+      <svg class="brand-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+    </button>
+    <div id="header-stamp"></div>
+  </div>
+  <div id="client-accordion" class="client-accordion">
+    <div id="client-accordion-inner" class="client-accordion-inner"></div>
+  </div>
+</header>
+
+<main class="notebook-wrap">
+  <nav class="index-tabs" role="tablist">
+    <button id="btn-daily" class="index-tab active" onclick="switchMode('daily')">日次・1週間ページ</button>
+    <button id="btn-monthly" class="index-tab" onclick="switchMode('monthly')">月末・月次総括ページ</button>
+  </nav>
+
+  <article class="notebook-sheet">
+    <div class="binder-holes"></div>
+    <div class="page-date-line num">
+      <div class="date-box">DATE: <span id="page-date-hl" class="date-today-hl">読み込み中...</span></div>
+      <div id="page-no-text" class="page-no"></div>
+    </div>
+
+    <div id="main-body"><p style="color:var(--ink-muted);padding:12px 0">ノートを開いています...</p></div>
+
+    <details class="foot-meta">
+      <summary>データ出典・集計定義を確認</summary>
+      <div id="foot-prov" style="margin-top:6px"></div>
+    </details>
+  </article>
+</main>
+
+<script>
+const INITIAL_CLIENT = "vision24";
+
+let ALL_DATA = { vision24: null, muratsu: null };
+let TODAY_JP = "";
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+
+function b64UrlToBytes(b64u) {
+  let s = b64u.replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4 !== 0) s += "=";
+  return b64ToBytes(s);
+}
+
+async function importViewKey(keyStr) {
+  const raw = b64UrlToBytes(keyStr);
+  return await window.crypto.subtle.importKey("raw", raw, { name: "AES-GCM" }, false, ["decrypt"]);
+}
+
+async function fetchAndDecrypt(urls, cryptoKey) {
+  const bust = Date.now();
+  for (const u of urls) {
+    try {
+      const resp = await fetch(`${u}?t=${bust}`, { cache: "no-store" });
+      if (!resp.ok) continue;
+      const env = await resp.json();
+      const iv = b64ToBytes(env.iv);
+      const ct = b64ToBytes(env.ct);
+      const decBuf = await window.crypto.subtle.decrypt({ name: "AES-GCM", iv }, cryptoKey, ct);
+      const jsonStr = new TextDecoder("utf-8").decode(decBuf);
+      return JSON.parse(jsonStr);
+    } catch (_) {
+      continue;
+    }
+  }
+  return null;
+}
+
+function calcSendDateJp(isoDateStr) {
+  const wds = ["日", "月", "火", "水", "木", "金", "土"];
+  const parts = String(isoDateStr).split("-").map(Number);
+  const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + 1));
+  return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${wds[d.getUTCDay()]})`;
+}
+
+async function bootEncryptedNotebook() {
+  const hashStr = window.location.hash ? window.location.hash.slice(1) : "";
+  const hashParams = new URLSearchParams(hashStr);
+  let keyStr = hashParams.get("k") || "";
+  if (keyStr) {
+    try { sessionStorage.setItem("ads_nb_view_k", keyStr); } catch (_) {}
+  } else {
+    try { keyStr = sessionStorage.getItem("ads_nb_view_k") || ""; } catch (_) {}
+  }
+
+  const mainEl = document.getElementById("main-body");
+  if (!keyStr) {
+    mainEl.innerHTML = `
+      <div class="ruled-note-box" style="margin:12px 0">
+        <h3 class="ruled-note-title"><span>閲覧キーが必要です</span></h3>
+        <ul class="nb-bullets">
+          <li>この広告ノートは暗号化保護されています。</li>
+          <li>毎朝 Chatwork に届く配信メッセージ内の専用リンクから開いてください。</li>
+        </ul>
+      </div>`;
+    return;
+  }
+
+  let cryptoKey;
+  try {
+    cryptoKey = await importViewKey(keyStr);
+  } catch (e) {
+    mainEl.innerHTML = `<div class="ruled-note-box"><h3 class="ruled-note-title">閲覧キーの形式が無効です</h3><p>Chatwork の最新リンクから再度開いてください。</p></div>`;
+    return;
+  }
+
+  const qParams = new URLSearchParams(window.location.search);
+  const reqDate = qParams.get("d") || "";
+  const v24Candidates = reqDate ? [`../data/v24_${reqDate}.enc`, `../data/v24_latest.enc`] : [`../data/v24_latest.enc`];
+  const murCandidates = reqDate ? [`../data/muratsu_${reqDate}.enc`, `../data/muratsu_latest.enc`] : [`../data/muratsu_latest.enc`];
+
+  const [v24Data, murData] = await Promise.all([
+    fetchAndDecrypt(v24Candidates, cryptoKey),
+    fetchAndDecrypt(murCandidates, cryptoKey),
+  ]);
+
+  if (!v24Data && !murData) {
+    mainEl.innerHTML = `<div class="ruled-note-box"><h3 class="ruled-note-title">データの復号または取得に失敗しました</h3><p>Chatwork の最新リンクから開き直してください。</p></div>`;
+    return;
+  }
+
+  ALL_DATA.vision24 = v24Data || murData;
+  ALL_DATA.muratsu  = murData || v24Data;
+
+  state.vision24 = {
+    scope: "all",
+    idx7d: ALL_DATA.vision24.last_7d.length - 1,
+    monthKey: "mtd_dec",
+    idxMonth: ALL_DATA.vision24.mtd_dec.daily.length - 1
+  };
+  state.muratsu = {
+    scope: "all",
+    idx7d: ALL_DATA.muratsu.last_7d.length - 1,
+    monthKey: "mtd_dec",
+    idxMonth: ALL_DATA.muratsu.mtd_dec.daily.length - 1
+  };
+
+  const activeData = ALL_DATA[activeClient] || v24Data || murData;
+  TODAY_JP = calcSendDateJp(activeData.report_date);
+
+  if (qParams.get("client") === "vision24" || qParams.get("client") === "muratsu") {
+    activeClient = qParams.get("client");
+  }
+  if (qParams.get("view") === "monthly") {
+    activeMode = "monthly";
+  }
+  renderApp();
+}
+
+
+const COL_GOOGLE = "#e57a44"; // 暖色
+const COL_META   = "#4f75dc"; // 寒色
+const COL_CV     = "#268c68";
+const COL_RED    = "#d93829";
+
+let activeClient = INITIAL_CLIENT;
+let activeMode   = "daily";
+
+const state = { vision24: {}, muratsu: {} };
+
+function fmtYen(n) {
+  if (n === null || n === undefined) return "-";
+  return "¥" + Math.round(n).toLocaleString("ja-JP");
+}
+function fmtNum(n) {
+  if (n === null || n === undefined) return "0";
+  return Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, "");
+}
+function escHtml(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+/* 手書き風の赤ペン二重楕円ラッパー */
+function redCircle(innerHtml) {
+  return `<span class="red-loop">${innerHtml}<svg viewBox="0 0 120 44" preserveAspectRatio="none"><path d="M7,23 C9,6 40,3 65,4 C96,5 116,12 114,23 C112,35 84,41 54,41 C22,41 4,33 6,20 C8,11 26,6 48,6" fill="none" stroke="#d93829" stroke-width="2.3" stroke-linecap="round"/></svg></span>`;
+}
+
+/* 評価テキストを箇条書き＋マーカー・赤ペン付きに変換 */
+function formatEvalBullets(raw) {
+  const lines = String(raw || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const bullets = [];
+  lines.forEach((ln, i) => {
+    let clean = ln.replace(/^・\s*/, "");
+    if (i === 0) {
+      bullets.push(`<li><span class="hl-main">${escHtml(clean)}</span></li>`);
+    } else {
+      let html = escHtml(clean);
+      // 倍率やCV件数を赤ペンやマーカーで強調
+      html = html.replace(/(CV\d+(?:\.\d+)?件)/g, `<span class="hl-mint">$1</span>`);
+      html = html.replace(/(\d+(?:\.\d+)?倍)/g, redCircle("$1"));
+      bullets.push(`<li>${html}</li>`);
+    }
+  });
+  return `<ul class="nb-bullets">${bullets.join("")}</ul>`;
+}
+
+/* 今後の対応テキストを箇条書き＋マーカー付きに変換 */
+function formatNextBullets(raw) {
+  const lines = String(raw || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const bullets = [];
+  lines.forEach((ln, i) => {
+    let clean = ln.replace(/^・\s*/, "");
+    if (i === 0) {
+      bullets.push(`<li><span class="hl-yellow">${escHtml(clean)}</span></li>`);
+    } else {
+      bullets.push(`<li>${escHtml(clean)}</li>`);
+    }
+  });
+  return `<ul class="nb-bullets">${bullets.join("")}</ul>`;
+}
+
+/* 長文になりがちな施策影響テキストを「短文の箇条書き」＋赤ペン・マーカー強調へ分解 */
+function formatImpactToBullets(impactStr) {
+  if (!impactStr) return "";
+  let text = String(impactStr).trim();
+  // カッコ内の補足（※...）を別箇条書きとして切り出す
+  const suppMatches = [];
+  text = text.replace(/（※([^）]+)）/g, (_, inner) => {
+    suppMatches.push(inner.trim());
+    return "";
+  });
+
+  // 「に対し、」や句点「。」で分割して1文を短く保ち、箇条書きにする
+  text = text.replace(/に対し、/g, "が発生。");
+  const parts = text.split("。").map(s => s.trim()).filter(Boolean);
+  const lis = parts.map(p => {
+    let h = escHtml(p);
+    // 重要フレーズに赤ペン丸囲みや蛍光マーカーを自動付与
+    h = h.replace(/(¥2,500\s*超クリックが\s*0回)/g, redCircle("$1"));
+    h = h.replace(/(¥0（0クリック）に停止|¥0\s*に抑止|0件（¥0）を維持)/g, `<span class="hl-mint">$1</span>`);
+    h = h.replace(/(→\s*[^。、]+(?:推移|増加傾向|抑制|低下))/, `<span class="hl-main">$1</span>`);
+    h = h.replace(/(14:45切替後[^は]*は)/, `<span class="hl-yellow">$1</span>`);
+    return `<li>${h}</li>`;
+  });
+
+  suppMatches.forEach(sp => {
+    lis.push(`<li style="color:var(--ink-sub);font-size:13.5px">補足：${escHtml(sp)}</li>`);
+  });
+
+  return `<ul class="nb-impact-bullets">${lis.join("")}</ul>`;
+}
+
+function renderActionsNotebook(items) {
+  return items.map(it => `
+    <div class="nb-action-item">
+      <div class="nb-act-header">
+        <span class="nb-act-date num">${escHtml(it.date)}</span>
+        <span class="nb-act-target">${escHtml(it.target)}</span>
+        <span class="nb-act-detail">／ ${escHtml(it.detail)}</span>
+      </div>
+      ${formatImpactToBullets(it.impact)}
+    </div>
+  `).join("");
+}
+
+/* マステ付き付箋メモ（単発最高CPCクエリ：金額を赤ペン囲み、語句をマーカー） */
+function renderStickyMaxCpc(topQueries, titleLabel) {
+  if (!topQueries || topQueries.length === 0) {
+    return `
+      <div class="sticky-memo">
+        <div class="sticky-title-row">
+          <span class="sticky-tag">${titleLabel} 最高CPC</span>
+          <span style="color:var(--ink-muted)">該当クリック語句なし（Google非開示枠のみ）</span>
+        </div>
+      </div>`;
+  }
+  const q1 = topQueries[0];
+  const clkTxt = q1.clicks === 1 ? "単発1クリック" : `${q1.clicks}クリック平均（計 ${fmtYen(q1.spend)}）`;
+  const dtTxt = q1.mmdd ? `${q1.mmdd}・` : "";
+  const subLis = [
+    `<li>対象：<strong>${escHtml(q1.unit)}</strong>（${dtTxt}${clkTxt}）</li>`
+  ];
+  topQueries.slice(1, 3).forEach((q, idx) => {
+    const cl = q.clicks === 1 ? "1クリック" : `${q.clicks}クリック平均`;
+    const dPart = q.mmdd ? `${q.mmdd}・` : "";
+    subLis.push(`<li>${idx + 2}番目に高い語句：<strong>${fmtYen(q.cpc)}</strong>「${escHtml(q.query)}」（${dPart}${escHtml(q.unit)}・${cl}）</li>`);
+  });
+
+  return `
+    <div class="sticky-memo num">
+      <div class="sticky-title-row">
+        <span class="sticky-tag">${titleLabel} 単発最高CPC</span>
+        ${redCircle(fmtYen(q1.cpc))}
+        <span class="sticky-query"><span class="hl-coral">「${escHtml(q1.query)}」</span></span>
+      </div>
+      <ul class="sticky-list">${subLis.join("")}</ul>
+    </div>`;
+}
+
+function fmtChartReadoutQuery(topQueries) {
+  if (!topQueries || topQueries.length === 0) {
+    return `この日の最高CPC語句：<span style="color:var(--ink-muted)">該当クリック語句なし（非開示枠のみ）</span>`;
+  }
+  const q1 = topQueries[0];
+  const cl = q1.clicks === 1 ? "単発1clk" : `${q1.clicks}clk平均`;
+  const rest = topQueries.length > 1 ? `　／　2位 ${fmtYen(topQueries[1].cpc)}「${escHtml(topQueries[1].query)}」` : "";
+  return `この日の最高CPC：<span class="red-under" style="color:#b92518">${fmtYen(q1.cpc)}</span> <span class="hl-coral">「${escHtml(q1.query)}」</span>（${escHtml(q1.unit)}・${cl}）${rest}`;
+}
+
+/* 1:1 物理ピクセル等倍 SVG チャート（方眼ノート＋マーカー選択帯＋赤ペンポインタ） */
+function renderComboSvg(svgEl, rows, opts) {
+  const wrapW = svgEl.parentElement ? svgEl.parentElement.clientWidth : 0;
+  const W = Math.max(305, Math.round(wrapW || Math.min(780, window.innerWidth - 64)));
+  const isNarrow = W < 540;
+  const isWeekly = rows && rows.length <= 10;
+  const H = isNarrow ? (isWeekly ? 228 : 210) : 218;
+  const padL = isNarrow ? 40 : 46;
+  const padR = isNarrow ? 8 : 12;
+  const padT = 32;
+  const padB = isNarrow && isWeekly ? 44 : 34;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  svgEl.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  if (!rows || rows.length === 0) {
+    svgEl.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="#7a766c" font-size="14">データなし</text>`;
+    return;
+  }
+
+  const cs = getComputedStyle(document.body);
+  const selBand    = cs.getPropertyValue("--chart-sel-band").trim() || "rgba(250,218,78,0.3)";
+  const selAxisBg  = cs.getPropertyValue("--chart-sel-axis").trim() || "#282623";
+  const selAxisInk = cs.getPropertyValue("--chart-sel-axis-ink").trim() || "#fde68a";
+  const mutedCol   = cs.getPropertyValue("--ink-muted").trim() || "#7a766c";
+
+  const maxSpend = Math.max(1000, ...rows.map(r => (r.gSpend || 0) + (r.mSpend || 0)));
+  const maxCv    = Math.max(2, ...rows.map(r => r.cv || 0));
+  const step     = plotW / rows.length;
+  const barW     = Math.min(32, Math.max(5, step * 0.56));
+  const latestIdx = rows.length - 1;
+
+  let html = "";
+  for (let i = 0; i <= 2; i++) {
+    const ratio = i / 2;
+    const y = padT + plotH - ratio * plotH;
+    const val = Math.round((maxSpend * ratio) / 1000) * 1000;
+    const label = val >= 10000 ? (val / 10000).toFixed(val % 10000 === 0 ? 0 : 1) + "万" : (val === 0 ? "0" : (val/1000)+"千");
+    html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="${i===0?'':'4,3'}" stroke-width="1"/>`;
+    html += `<text x="${padL - 5}" y="${y + 4.5}" text-anchor="end" font-size="12.5" font-weight="700" fill="${mutedCol}">${label}</text>`;
+  }
+
+  const pts = [];
+  rows.forEach((r, idx) => {
+    const cx = padL + step * idx + step / 2;
+    const gH = ((r.gSpend || 0) / maxSpend) * plotH;
+    const mH = ((r.mSpend || 0) / maxSpend) * plotH;
+    const gY = padT + plotH - gH;
+    const mY = gY - mH;
+
+    const isSelected = idx === opts.selectedIndex;
+    const isLatest   = idx === latestIdx;
+    const barOpacity = isSelected ? "1" : "0.48";
+
+    // 選択日ハイライト: 蛍光マーカー縦帯 ＋ 赤ペン枠 ＆ 上部「▼選択中」赤ペン印
+    if (isSelected) {
+      const bx = Math.max(padL, padL + step * idx + 2);
+      const bw = Math.max(10, step - 4);
+      html += `<rect x="${bx}" y="${padT - 20}" width="${bw}" height="${plotH + 22}" rx="6" fill="${selBand}" stroke="${COL_RED}" stroke-width="1.8" stroke-dasharray="5,3"/>`;
+      if (isWeekly) {
+        html += `<text x="${cx}" y="${padT - 7}" text-anchor="middle" font-size="11.5" font-weight="900" fill="${COL_RED}">▼選択</text>`;
+      } else {
+        html += `<polygon points="${cx-5},${padT-16} ${cx+5},${padT-16} ${cx},${padT-8}" fill="${COL_RED}"/>`;
+      }
+    } else if (isLatest) {
+      const bx = Math.max(padL, padL + step * idx + 3);
+      const bw = Math.max(6, step - 6);
+      html += `<line x1="${bx}" y1="${padT + plotH + 2}" x2="${bx + bw}" y2="${padT + plotH + 2}" stroke="${COL_RED}" stroke-width="2"/>`;
+    }
+
+    if (gH > 0.5) {
+      html += `<rect x="${cx - barW/2}" y="${gY}" width="${barW}" height="${gH}" rx="${mH > 0.5 ? 0 : 3.5}" fill="${COL_GOOGLE}" opacity="${barOpacity}"/>`;
+    }
+    if (mH > 0.5) {
+      html += `<rect x="${cx - barW/2}" y="${mY}" width="${barW}" height="${mH}" rx="3.5" fill="${COL_META}" opacity="${barOpacity}"/>`;
+    }
+
+    const cvY = padT + plotH - ((r.cv || 0) / maxCv) * (plotH * 0.72) - 4;
+    pts.push({ cx, cvY, cv: r.cv || 0, r, idx, isSelected });
+
+    const showLabel = isSelected || isLatest || isWeekly || idx === 0 || (idx + 1) % (isNarrow ? 6 : 5) === 0;
+    if (showLabel) {
+      const dayColor = r.dow === "日" ? "#c93b2b" : (r.dow === "土" ? "#2e6bc6" : "#3f4752");
+      if (isNarrow && isWeekly) {
+        if (isSelected) {
+          const pw = Math.min(step - 2, 46);
+          html += `<rect x="${cx - pw/2}" y="${H - 38}" width="${pw}" height="34" rx="6" fill="${selAxisBg}"/>`;
+          html += `<text x="${cx}" y="${H - 22}" text-anchor="middle" font-size="12.5" font-weight="900" fill="${selAxisInk}">${r.mmdd}</text>`;
+          html += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${selAxisInk}">(${r.dow})</text>`;
+        } else {
+          html += `<text x="${cx}" y="${H - 22}" text-anchor="middle" font-size="12.5" font-weight="${isLatest ? '800' : '700'}" fill="${dayColor}">${r.mmdd}</text>`;
+          html += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${dayColor}">${r.dow}</text>`;
+        }
+      } else {
+        const lbl = isWeekly ? `${r.mmdd}(${r.dow})` : r.mmdd;
+        if (isSelected) {
+          const pw = isWeekly ? 68 : 44;
+          const px = Math.min(W - padR - pw, Math.max(padL, cx - pw/2));
+          html += `<rect x="${px}" y="${H - 25}" width="${pw}" height="21" rx="6" fill="${selAxisBg}"/>`;
+          html += `<text x="${px + pw/2}" y="${H - 10.5}" text-anchor="middle" font-size="12.5" font-weight="900" fill="${selAxisInk}">${lbl}</text>`;
+        } else {
+          html += `<text x="${cx}" y="${H - 10.5}" text-anchor="middle" font-size="12.5" font-weight="${isLatest ? '800' : '700'}" fill="${dayColor}">${lbl}</text>`;
+        }
+      }
+    }
+  });
+
+  if (pts.length > 1) {
+    const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.cx.toFixed(1)} ${p.cvY.toFixed(1)}`).join(" ");
+    html += `<path d="${pathD}" fill="none" stroke="${COL_CV}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+
+  pts.forEach(p => {
+    html += `<circle cx="${p.cx}" cy="${p.cvY}" r="${p.isSelected ? 5.5 : (p.cv > 0 ? 4.2 : 2.8)}" fill="${p.cv > 0 || p.isSelected ? COL_CV : '#94a3b8'}" stroke="#ffffff" stroke-width="1.6"/>`;
+    if (p.cv > 0 && (isWeekly || p.cv >= 3 || p.isSelected)) {
+      const txt = `${fmtNum(p.cv)}件`;
+      const by = Math.max(12, p.cvY - 10);
+      html += `<text x="${p.cx}" y="${by}" text-anchor="middle" font-size="12" font-weight="900" fill="#16654b" stroke="#ffffff" stroke-width="3.2" paint-order="stroke">${txt}</text>`;
+    }
+  });
+
+  pts.forEach(p => {
+    html += `<rect data-idx="${p.idx}" x="${padL + step * p.idx}" y="0" width="${step}" height="${H}" fill="transparent" style="cursor:pointer"/>`;
+  });
+
+  svgEl.innerHTML = html;
+  svgEl.querySelectorAll("rect[data-idx]").forEach(el => {
+    const trigger = () => opts.onSelect(parseInt(el.getAttribute("data-idx"), 10));
+    el.addEventListener("click", trigger);
+    el.addEventListener("mouseenter", trigger);
+  });
+}
+
+function groupWeeks(dailyRows) {
+  const weeks = [];
+  for (let i = 0; i < dailyRows.length; i += 7) {
+    const chunk = dailyRows.slice(i, i + 7);
+    const sp = chunk.reduce((s, x) => s + (x.gSpend || 0) + (x.mSpend || 0), 0);
+    const clk = chunk.reduce((s, x) => s + (x.clicks || 0), 0);
+    const cv = chunk.reduce((s, x) => s + (x.cv || 0), 0);
+    weeks.push({
+      label: `${chunk[0].mmdd}〜${chunk[chunk.length - 1].mmdd}`,
+      spend: sp, clicks: clk, cv: Math.round(cv * 10) / 10
+    });
+  }
+  return weeks;
+}
+
+function renderWeekTable(weeks) {
+  const rows = weeks.map((w, i) => `
+    <tr class="num">
+      <td>第${i+1}週（${w.label}）</td>
+      <td>${fmtYen(w.spend)}</td>
+      <td>${w.clicks.toLocaleString()}</td>
+      <td style="font-weight:800;color:${w.cv>0?'var(--cv)':'var(--ink-muted)'}">${fmtNum(w.cv)}件</td>
+    </tr>`).join("");
+  return `
+    <table class="nb-table" style="margin-top:12px">
+      <thead><tr><th>週ごとの動き</th><th>広告費</th><th>クリック</th><th>CV</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+/* 左上ノート切替アコーディオン */
+function toggleClientAccordion(ev) {
+  if (ev) ev.stopPropagation();
+  const acc = document.getElementById("client-accordion");
+  const btn = document.getElementById("brand-switcher-btn");
+  const willOpen = !acc.classList.contains("open");
+  acc.classList.toggle("open", willOpen);
+  btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+}
+
+document.addEventListener("click", (ev) => {
+  const acc = document.getElementById("client-accordion");
+  const btn = document.getElementById("brand-switcher-btn");
+  if (acc && acc.classList.contains("open")) {
+    if (!acc.contains(ev.target) && !btn.contains(ev.target)) {
+      acc.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+  }
+});
+
+function selectClient(clientKey) {
+  activeClient = clientKey;
+  document.getElementById("client-accordion").classList.remove("open");
+  document.getElementById("brand-switcher-btn").setAttribute("aria-expanded", "false");
+  renderApp();
+}
+
+function switchMode(mode) {
+  activeMode = mode;
+  renderApp();
+}
+
+function renderHeaderAndAccordion() {
+  const d = ALL_DATA[activeClient];
+  const vData = ALL_DATA.vision24;
+  const mData = ALL_DATA.muratsu;
+  const isV24 = activeClient === "vision24";
+
+  document.body.className = isV24 ? "theme-vision24" : "theme-muratsu";
+  document.title = `${isV24 ? vData.client_name : mData.client_name} 広告ノート｜${d.report_date_jp}`;
+
+  document.getElementById("brand-name-text").textContent = isV24 ? (vData.client_name + " 広告ノート") : (mData.client_name + " 広告ノート");
+  document.getElementById("page-date-hl").textContent = `本日 ${TODAY_JP} 配信 ／ ${d.report_date_jp} 実績`;
+  document.getElementById("page-no-text").textContent = isV24 ? "NOTEBOOK EDITION" : "NOTEBOOK EDITION";
+
+  const hasWarn = d.sections.has_warning;
+  const cleanWarn = String(d.sections.warning_text || "").replace(/^⚠\s*/, "");
+  document.getElementById("header-stamp").innerHTML = hasWarn
+    ? `<span class="stamp-warn">要確認：${escHtml(cleanWarn)}</span>`
+    : `<span class="stamp-ok">検：異常なし ✓</span>`;
+
+  document.getElementById("client-accordion-inner").innerHTML = `
+    <button type="button" class="client-opt ${isV24 ? 'is-current-v24' : ''}" onclick="selectClient('vision24')">
+      <div class="opt-left">
+        <div class="opt-book-icon book-v24">V24</div>
+        <div>
+          <div class="opt-title">${escHtml(vData.client_name)} 広告ノート</div>
+          <div class="opt-sub num">${vData.report_date_jp} 費用 ${fmtYen(vData.yesterday.spend)} ／ 12月CV ${fmtNum(vData.mtd_dec.cv)}件</div>
+        </div>
+      </div>
+      <span class="opt-badge">${isV24 ? '開いています' : 'ひらく →'}</span>
+    </button>
+    <button type="button" class="client-opt ${!isV24 ? 'is-current-mur' : ''}" onclick="selectClient('muratsu')">
+      <div class="opt-left">
+        <div class="opt-book-icon book-mur">歯科</div>
+        <div>
+          <div class="opt-title">${escHtml(mData.client_name)} 広告ノート</div>
+          <div class="opt-sub num">${mData.report_date_jp} 費用 ${fmtYen(mData.yesterday.spend)} ／ 12月CV ${fmtNum(mData.mtd_dec.cv)}件</div>
+        </div>
+      </div>
+      <span class="opt-badge">${!isV24 ? '開いています' : 'ひらく →'}</span>
+    </button>
+  `;
+}
+
+
+function renderVision24() {
+  const d = ALL_DATA.vision24;
+  const st = state.vision24;
+  const y = d.yesterday;
+  const mtd = d.mtd_dec;
+  const sec = d.sections;
+
+  if (activeMode === "daily") {
+    const scopePills = ["all", "平尾", "六本松"].map(sc => {
+      const lbl = sc === "all" ? "全店計" : sc;
+      return `<button class="scope-pill ${st.scope === sc ? 'active' : ''}" onclick="state.vision24.scope='${sc}';renderVision24()">${lbl}</button>`;
+    }).join("");
+
+    const storeLedgers = ["平尾", "六本松"].map(stName => {
+      const s = y.stores[stName];
+      const tq = (s.top_queries && s.top_queries[0])
+        ? `最高CPC語句：<span class="red-under" style="color:#b92518">${fmtYen(s.top_queries[0].cpc)}</span>「${escHtml(s.top_queries[0].query)}」（${s.top_queries[0].clicks===1?'単発1clk':s.top_queries[0].clicks+'clk平均'}）`
+        : `最高CPC語句：該当なし（動画・非開示枠中心）`;
+      return `
+        <div class="unit-ledger">
+          <div class="unit-ledger-head num">
+            <span class="unit-ledger-name">${stName}店</span>
+            <span class="unit-ledger-sum">前日計 ${fmtYen(s.spend)} ／ CV ${fmtNum(s.cv)}件</span>
+          </div>
+          <table class="nb-table num">
+            <thead><tr><th>媒体</th><th>費用</th><th>クリック（単価）</th><th>本命CV</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="ch-badge"><span class="swatch-g"></span>Google P-MAX</span></td>
+                <td><strong>${fmtYen(s.google_spend)}</strong></td>
+                <td>${s.google_clicks}<span class="sub-cpc">${s.google_cpc ? '@¥'+s.google_cpc : ''}</span></td>
+                <td style="font-weight:800;color:${s.google_cv>0?'var(--cv)':'var(--ink-muted)'}">${fmtNum(s.google_cv)}</td>
+              </tr>
+              <tr>
+                <td><span class="ch-badge"><span class="swatch-m"></span>Meta広告</span></td>
+                <td><strong>${fmtYen(s.meta_spend)}</strong></td>
+                <td>${s.meta_clicks}<span class="sub-cpc">${s.meta_cpc ? '@¥'+s.meta_cpc : ''}</span></td>
+                <td style="font-weight:800;color:${s.meta_cv>0?'var(--cv)':'var(--ink-muted)'}">${fmtNum(s.meta_cv)}</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="unit-q-memo num">${tq}</div>
+        </div>`;
+    }).join("");
+
+    document.getElementById("main-body").innerHTML = `
+      <div class="nb-kpi-grid num">
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>前日 広告費</span><span class="hl-main">${y.mmdd}(${y.dow})</span></div>
+          <div class="nb-kpi-val">${fmtYen(y.spend)}</div>
+          <div class="nb-kpi-sub">Google ${fmtYen(y.google_spend)}<br/>Meta ${fmtYen(y.meta_spend)}</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>前日 クリック</span><span>平均 ${y.cpc ? fmtYen(y.cpc) : '-'}</span></div>
+          <div class="nb-kpi-val">${y.clicks.toLocaleString()}<span class="nb-kpi-unit">件</span></div>
+          <div class="nb-kpi-sub">Google ${y.google_clicks}件<br/>Meta ${y.meta_clicks}件（リンク）</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>前日 本命CV</span><span>速報値</span></div>
+          <div class="nb-kpi-val">${y.cv > 0 ? redCircle(fmtNum(y.cv)+'件') : fmtNum(y.cv)+'<span class="nb-kpi-unit">件</span>'}</div>
+          <div class="nb-kpi-sub">予約 ${fmtNum(y.booking_cv)}件<br/>電話 ${fmtNum(y.phone_cv)}件</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>12月累計</span><span>基準 ${redCircle(mtd.clear_ratio+'倍')}</span></div>
+          <div class="nb-kpi-val">${fmtYen(mtd.spend)}</div>
+          <div class="nb-kpi-sub">本命CV <span class="hl-mint">${fmtNum(mtd.cv)}件</span><br/>（最低基準 ${mtd.min_req_cv}件）</div>
+        </div>
+      </div>
+
+      ${renderStickyMaxCpc(y.top_queries, "前日")}
+
+      <section class="nb-sec">
+        <div class="nb-sec-head">
+          <div>
+            <span class="washi-title">1週間の数字の動き</span>
+            <span class="red-note">← 棒をタップで日別チェック!</span>
+          </div>
+          <div class="scope-pills">${scopePills}</div>
+        </div>
+        <div class="graph-pad">
+          <div class="chart-legend">
+            <span class="leg-item"><span class="swatch-g"></span>Google広告（暖色）</span>
+            <span class="leg-item"><span class="swatch-m"></span>Meta広告（寒色）</span>
+            <span class="leg-item"><span class="swatch-cv"></span>本命CV</span>
+          </div>
+          <div class="chart-readout num" id="active-chart-readout"></div>
+          <div class="svg-wrap"><svg id="active-chart-svg"></svg></div>
+        </div>
+      </section>
+
+      <section class="nb-sec">
+        <div class="nb-sec-head">
+          <span class="washi-title">前日（${d.report_date_jp}）店舗・媒体別の内訳</span>
+        </div>
+        ${storeLedgers}
+      </section>
+
+      <div class="ruled-grid-2">
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>評価メモ</span><span class="red-note">好調キープ!</span></h3>
+          ${formatEvalBullets(sec.eval_raw)}
+        </div>
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>今後の対応</span></h3>
+          ${formatNextBullets(sec.next_raw)}
+        </div>
+      </div>
+
+      <details class="nb-drawer" open>
+        <summary><span>直近の施策と数値への影響メモ（${sec.actions_items.length}件）</span><span class="drawer-hint"></span></summary>
+        <div class="nb-action-wrap">${renderActionsNotebook(sec.actions_items)}</div>
+      </details>
+    `;
+
+    const rows7d = d.last_7d.map(day => {
+      if (st.scope === "all") {
+        return {
+          mmdd: day.mmdd, dow: day.dow, gSpend: day.google_spend, mSpend: day.meta_spend,
+          clicks: day.clicks, cv: day.cv, subCv: `予約${fmtNum(day.booking_cv)}・電話${fmtNum(day.phone_cv)}`,
+          topQueries: day.top_queries || []
+        };
+      }
+      const u = day.stores[st.scope];
+      return {
+        mmdd: day.mmdd, dow: day.dow, gSpend: u.google_spend, mSpend: u.meta_spend,
+        clicks: u.clicks, cv: u.cv, subCv: `予約${fmtNum(u.booking_cv)}・電話${fmtNum(u.phone_cv)}`,
+        topQueries: u.top_queries || []
+      };
+    });
+    if (st.idx7d >= rows7d.length) st.idx7d = rows7d.length - 1;
+    const sel = rows7d[st.idx7d];
+    const tot = sel.gSpend + sel.mSpend;
+    const cpc = sel.clicks > 0 ? Math.round(tot / sel.clicks) : null;
+    const scLabel = st.scope === "all" ? "全店計" : st.scope + "店";
+    document.getElementById("active-chart-readout").innerHTML = `
+      <div class="ro-head">
+        <span class="ro-sel-day">選択中：${sel.mmdd}(${sel.dow})［${scLabel}］</span>
+        <span class="ro-nums">
+          <span>費用 <strong>${fmtYen(tot)}</strong>（G ${fmtYen(sel.gSpend)} / M ${fmtYen(sel.mSpend)}）</span>
+          <span>クリック <strong>${sel.clicks}件</strong>${cpc ? '（@'+fmtYen(cpc)+'）' : ''}</span>
+          <span>本命CV <strong>${fmtNum(sel.cv)}件</strong>（${sel.subCv}）</span>
+        </span>
+      </div>
+      <div class="ro-q">${fmtChartReadoutQuery(sel.topQueries)}</div>`;
+    renderComboSvg(document.getElementById("active-chart-svg"), rows7d, {
+      selectedIndex: st.idx7d,
+      onSelect: (idx) => { st.idx7d = idx; renderVision24(); }
+    });
+  } else {
+    // 月末・月次総括ノート
+    const m = d[st.monthKey];
+    if (st.idxMonth >= m.daily.length) st.idxMonth = m.daily.length - 1;
+    const cpaTxt = m.actual_cpa ? fmtYen(m.actual_cpa) : "-";
+    const mRows = m.daily.map(day => ({
+      mmdd: day.mmdd, dow: day.dow, gSpend: day.google_spend, mSpend: day.meta_spend,
+      clicks: day.clicks, cv: day.cv, subCv: `予約${fmtNum(day.booking_cv)}・電話${fmtNum(day.phone_cv)}`,
+      topQueries: day.top_queries || []
+    }));
+    const sel = mRows[st.idxMonth];
+
+    const stRowsHtml = ["平尾", "六本松"].map(stName => {
+      const s = m.stores[stName];
+      return `
+        <tr class="num">
+          <td>${stName}店</td>
+          <td><strong>${fmtYen(s.spend)}</strong><br/><span class="sub-cpc">G ${fmtYen(s.google_spend)} / M ${fmtYen(s.meta_spend)}</span></td>
+          <td><span class="hl-mint">${fmtNum(s.cv)}件</span><br/><span class="sub-cpc">基準 ${s.min_req_cv}件</span></td>
+          <td>${s.cpa ? fmtYen(s.cpa) : '-'}</td>
+        </tr>`;
+    }).join("");
+
+    const summaryBullets = st.monthKey === "mtd_dec"
+      ? `<ul class="nb-bullets">
+           <li>12/1〜14累計で広告費 <strong>${fmtYen(m.spend)}</strong> に対し、本命CV <span class="hl-mint">${fmtNum(m.cv)}件</span> を獲得。</li>
+           <li>内訳は「予約 ${fmtNum(m.booking_cv)}件・電話 ${fmtNum(m.phone_cv)}件」。</li>
+           <li>許容CPA ¥20,000基準（最低 ${m.min_req_cv}件）の ${redCircle(m.clear_ratio+'倍')} で順調に推移。</li>
+         </ul>`
+      : `<ul class="nb-bullets">
+           <li>11月通月で広告費 <strong>${fmtYen(m.spend)}</strong>（月予算60万円枠内）で着地。</li>
+           <li>本命CV <span class="hl-mint">${fmtNum(m.cv)}件</span>（予約 ${fmtNum(m.booking_cv)}件・電話 ${fmtNum(m.phone_cv)}件）を獲得。</li>
+           <li>最低基準 ${m.min_req_cv}件に対し ${redCircle(m.clear_ratio+'倍')}（実績CPA ${cpaTxt}）を達成。</li>
+         </ul>`;
+
+    document.getElementById("main-body").innerHTML = `
+      <div class="nb-sec-head" style="margin-bottom:12px">
+        <span class="washi-title">${escHtml(m.label)}</span>
+        <div class="scope-pills">
+          <button class="scope-pill ${st.monthKey==='mtd_dec'?'active':''}" onclick="state.vision24.monthKey='mtd_dec';state.vision24.idxMonth=ALL_DATA.vision24.mtd_dec.daily.length-1;renderVision24()">12月度（途中）</button>
+          <button class="scope-pill ${st.monthKey==='nov_full'?'active':''}" onclick="state.vision24.monthKey='nov_full';state.vision24.idxMonth=ALL_DATA.vision24.nov_full.daily.length-1;renderVision24()">11月度（月末サンプル）</button>
+        </div>
+      </div>
+
+      <div class="nb-kpi-grid num">
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>期間 広告費</span><span>${m.days_count}日間</span></div>
+          <div class="nb-kpi-val">${fmtYen(m.spend)}</div>
+          <div class="nb-kpi-sub">Google ${fmtYen(m.google_spend)}<br/>Meta ${fmtYen(m.meta_spend)}</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>本命CV総数</span><span>合計</span></div>
+          <div class="nb-kpi-val">${redCircle(fmtNum(m.cv)+'件')}</div>
+          <div class="nb-kpi-sub">予約 ${fmtNum(m.booking_cv)}件<br/>電話 ${fmtNum(m.phone_cv)}件</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>実績CPA</span><span>許容 ¥20,000</span></div>
+          <div class="nb-kpi-val">${cpaTxt}</div>
+          <div class="nb-kpi-sub">最低基準 ${m.min_req_cv}件の<br/><span class="hl-main">${m.clear_ratio}倍</span></div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>総クリック</span><span>G+M計</span></div>
+          <div class="nb-kpi-val">${m.clicks.toLocaleString()}<span class="nb-kpi-unit">件</span></div>
+          <div class="nb-kpi-sub">加重平均CPC<br/>${m.cpc ? fmtYen(m.cpc) : '-'}</div>
+        </div>
+      </div>
+
+      ${renderStickyMaxCpc(m.top_queries, "期間内")}
+
+      <section class="nb-sec">
+        <div class="nb-sec-head"><span class="washi-title">1ヶ月の日次推移 ＆ 週ごとの集計</span></div>
+        <div class="graph-pad">
+          <div class="chart-readout num">
+            <div class="ro-head">
+              <span class="ro-sel-day">選択中：${sel.mmdd}(${sel.dow})</span>
+              <span class="ro-nums">
+                <span>費用 <strong>${fmtYen(sel.gSpend + sel.mSpend)}</strong></span>
+                <span>クリック <strong>${sel.clicks}件</strong></span>
+                <span>本命CV <strong>${fmtNum(sel.cv)}件</strong>（${sel.subCv}）</span>
+              </span>
+            </div>
+            <div class="ro-q">${fmtChartReadoutQuery(sel.topQueries)}</div>
+          </div>
+          <div class="svg-wrap"><svg id="active-chart-svg"></svg></div>
+          ${renderWeekTable(groupWeeks(mRows))}
+        </div>
+      </section>
+
+      <section class="nb-sec">
+        <div class="nb-sec-head"><span class="washi-title">店舗別 月間まとめ</span></div>
+        <table class="nb-table">
+          <thead><tr><th>店舗</th><th>消化額</th><th>本命CV</th><th>実績CPA</th></tr></thead>
+          <tbody>${stRowsHtml}</tbody>
+        </table>
+      </section>
+
+      <div class="ruled-grid-3">
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>総評</span></h3>
+          ${summaryBullets}
+        </div>
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>課題・注視点</span></h3>
+          <ul class="nb-bullets">
+            <li>P-MAX検索枠で他社屋号などの<span class="red-under">単発高CPCクリック</span>（12/10 ¥2,476等）が突発するため早期除外が重要。</li>
+            <li>電話タップ比率が高いため、予約完了と実入会の突合を継続確認。</li>
+          </ul>
+        </div>
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>対策施策・方針</span></h3>
+          <ul class="nb-bullets">
+            <li>基準クリア中はAI学習維持のため、<span class="hl-yellow">入札・構成を動かさず継続</span>（〜12/25固定）。</li>
+            <li>2段階検索語句アラート（無関係1clk即時・他社屋号¥1,000到達時）で無駄消化を先回り除外。</li>
+          </ul>
+        </div>
+      </div>
+    `;
+    renderComboSvg(document.getElementById("active-chart-svg"), mRows, {
+      selectedIndex: st.idxMonth,
+      onSelect: (idx) => { st.idxMonth = idx; renderVision24(); }
+    });
+  }
+  document.getElementById("foot-prov").innerHTML = `取得日時: ${escHtml(d.retrieved_at)}<br/>${escHtml(d.provenance.google_cols)}<br/>${escHtml(d.provenance.meta_cols)}`;
+}
+
+
+function renderMuratsu() {
+  const d = ALL_DATA.muratsu;
+  const st = state.muratsu;
+  const y = d.yesterday;
+  const mtd = d.mtd_dec;
+  const sec = d.sections;
+
+  if (activeMode === "daily") {
+    const scopeList = [["all","福岡計"],["矯正","矯正"],["審美セラミック","審美"],["ホワイトニング","ホワイトニング"],["iki","別枠:壱岐対馬"]];
+    const scopePills = scopeList.map(([sc, lbl]) =>
+      `<button class="scope-pill ${st.scope === sc ? 'active' : ''}" onclick="state.muratsu.scope='${sc}';renderMuratsu()">${lbl}</button>`
+    ).join("");
+
+    let catLedgers = ["ホワイトニング", "矯正", "審美セラミック"].map(cat => {
+      const c = y.categories[cat];
+      const metaTr = (cat === "ホワイトニング" && c.meta_spend === 0 && c.meta_clicks === 0)
+        ? `<tr>
+             <td><span class="ch-badge"><span class="swatch-m"></span>Meta広告</span></td>
+             <td colspan="3" style="color:var(--ink-muted)">配信なし</td>
+           </tr>`
+        : `<tr>
+             <td><span class="ch-badge"><span class="swatch-m"></span>Meta広告</span></td>
+             <td><strong>${fmtYen(c.meta_spend)}</strong></td>
+             <td>${c.meta_clicks}<span class="sub-cpc">${c.meta_cpc ? '@¥'+c.meta_cpc.toLocaleString() : ''}</span></td>
+             <td style="font-weight:800;color:${c.meta_cv>0?'var(--cv)':'var(--ink-muted)'}">${fmtNum(c.meta_cv)}</td>
+           </tr>`;
+      const tq = (c.top_queries && c.top_queries[0])
+        ? `最高CPC語句：<span class="red-under" style="color:#b92518">${fmtYen(c.top_queries[0].cpc)}</span>「${escHtml(c.top_queries[0].query)}」`
+        : `最高CPC語句：該当なし`;
+      return `
+        <div class="unit-ledger">
+          <div class="unit-ledger-head num">
+            <span class="unit-ledger-name">${cat}</span>
+            <span class="unit-ledger-sum">前日計 ${fmtYen(c.spend)} ／ CV ${fmtNum(c.cv)}件</span>
+          </div>
+          <table class="nb-table num">
+            <thead><tr><th>媒体</th><th>費用</th><th>クリック（単価）</th><th>新設CV</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="ch-badge"><span class="swatch-g"></span>Google検索</span></td>
+                <td><strong>${fmtYen(c.google_spend)}</strong></td>
+                <td>${c.google_clicks}<span class="sub-cpc">${c.google_cpc ? '@¥'+c.google_cpc.toLocaleString() : ''}</span></td>
+                <td style="font-weight:800;color:${c.google_cv>0?'var(--cv)':'var(--ink-muted)'}">${fmtNum(c.google_cv)}</td>
+              </tr>
+              ${metaTr}
+            </tbody>
+          </table>
+          <div class="unit-q-memo num">${tq}</div>
+        </div>`;
+    }).join("");
+
+    if (y.iki_tsushima.clicks > 0 || y.iki_tsushima.spend > 0 || y.iki_tsushima.cv > 0) {
+      const ik = y.iki_tsushima;
+      catLedgers += `
+        <div class="unit-ledger">
+          <div class="unit-ledger-head num">
+            <span class="unit-ledger-name">別枠：壱岐・対馬（検索4本計）</span>
+            <span class="unit-ledger-sum">日予算計 ¥3,200</span>
+          </div>
+          <table class="nb-table num">
+            <tbody>
+              <tr>
+                <td><span class="ch-badge"><span class="swatch-g"></span>Google検索</span></td>
+                <td><strong>${fmtYen(ik.spend)}</strong></td>
+                <td>${ik.clicks}<span class="sub-cpc">${ik.cpc ? '@¥'+ik.cpc.toLocaleString() : ''}</span></td>
+                <td style="font-weight:800">${fmtNum(ik.cv)}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    document.getElementById("main-body").innerHTML = `
+      <div class="nb-kpi-grid num">
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>前日 福岡広告費</span><span class="hl-main">${y.mmdd}(${y.dow})</span></div>
+          <div class="nb-kpi-val">${fmtYen(y.spend)}</div>
+          <div class="nb-kpi-sub">Google ${fmtYen(y.google_spend)}<br/>Meta ${fmtYen(y.meta_spend)}</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>前日 クリック</span><span>平均 ${y.cpc ? fmtYen(y.cpc) : '-'}</span></div>
+          <div class="nb-kpi-val">${y.clicks.toLocaleString()}<span class="nb-kpi-unit">件</span></div>
+          <div class="nb-kpi-sub">Google ${y.google_clicks}件<br/>Meta ${y.meta_clicks}件（リンク）</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>前日 新設CV</span><span>速報値</span></div>
+          <div class="nb-kpi-val">${y.cv > 0 ? redCircle(fmtNum(y.cv)+'件') : fmtNum(y.cv)+'<span class="nb-kpi-unit">件</span>'}</div>
+          <div class="nb-kpi-sub">予約 ${fmtNum(y.web_cv)}・電話 ${fmtNum(y.tel_cv)}<br/>LINE ${fmtNum(y.line_cv)}</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>12月累計</span><span>CV ${redCircle(fmtNum(mtd.cv)+'件')}</span></div>
+          <div class="nb-kpi-val">${fmtYen(mtd.spend)}</div>
+          <div class="nb-kpi-sub">予算消化 G ${mtd.google_budget_pct}%<br/>Meta ${mtd.meta_budget_pct}%（各枠80万）</div>
+        </div>
+      </div>
+
+      ${renderStickyMaxCpc(y.top_queries, "前日")}
+
+      <section class="nb-sec">
+        <div class="nb-sec-head">
+          <div>
+            <span class="washi-title">1週間の数字の動き</span>
+            <span class="red-note">← 棒をタップで日別チェック!</span>
+          </div>
+          <div class="scope-pills">${scopePills}</div>
+        </div>
+        <div class="graph-pad">
+          <div class="chart-legend">
+            <span class="leg-item"><span class="swatch-g"></span>Google検索（暖色）</span>
+            <span class="leg-item"><span class="swatch-m"></span>Meta広告（寒色）</span>
+            <span class="leg-item"><span class="swatch-cv"></span>院新設CV</span>
+          </div>
+          <div class="chart-readout num" id="active-chart-readout"></div>
+          <div class="svg-wrap"><svg id="active-chart-svg"></svg></div>
+        </div>
+      </section>
+
+      <section class="nb-sec">
+        <div class="nb-sec-head">
+          <span class="washi-title">前日（${d.report_date_jp}）科目・媒体別の内訳</span>
+        </div>
+        ${catLedgers}
+      </section>
+
+      <div class="ruled-grid-2">
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>評価メモ</span><span class="red-note">月予算枠内で順調!</span></h3>
+          ${formatEvalBullets(sec.eval_raw)}
+        </div>
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>今後の対応</span></h3>
+          ${formatNextBullets(sec.next_raw)}
+        </div>
+      </div>
+
+      <details class="nb-drawer" open>
+        <summary><span>直近の施策と数値への影響メモ（${sec.actions_items.length}件）</span><span class="drawer-hint"></span></summary>
+        <div class="nb-action-wrap">${renderActionsNotebook(sec.actions_items)}</div>
+      </details>
+    `;
+
+    const rows7d = d.last_7d.map(day => {
+      if (st.scope === "all") {
+        return {
+          mmdd: day.mmdd, dow: day.dow, gSpend: day.google_spend, mSpend: day.meta_spend,
+          clicks: day.clicks, cv: day.cv,
+          subCv: `予約${fmtNum(day.web_cv)}・電話${fmtNum(day.tel_cv)}・LINE${fmtNum(day.line_cv)}`,
+          topQueries: day.top_queries || []
+        };
+      }
+      if (st.scope === "iki") {
+        const ik = day.iki_tsushima;
+        return {
+          mmdd: day.mmdd, dow: day.dow, gSpend: ik.spend, mSpend: 0,
+          clicks: ik.clicks, cv: ik.cv, subCv: `表示${ik.impressions}回`,
+          topQueries: ik.top_queries || []
+        };
+      }
+      const c = day.categories[st.scope];
+      return {
+        mmdd: day.mmdd, dow: day.dow, gSpend: c.google_spend, mSpend: c.meta_spend,
+        clicks: c.clicks, cv: c.cv,
+        subCv: `予約${fmtNum(c.web_cv)}・電話${fmtNum(c.tel_cv)}・LINE${fmtNum(c.line_cv)}`,
+        topQueries: c.top_queries || []
+      };
+    });
+    if (st.idx7d >= rows7d.length) st.idx7d = rows7d.length - 1;
+    const sel = rows7d[st.idx7d];
+    const tot = sel.gSpend + sel.mSpend;
+    const cpc = sel.clicks > 0 ? Math.round(tot / sel.clicks) : null;
+    const labelMap = { all: "福岡3科目計", iki: "別枠：壱岐・対馬" };
+    const scLabel = labelMap[st.scope] || st.scope;
+    document.getElementById("active-chart-readout").innerHTML = `
+      <div class="ro-head">
+        <span class="ro-sel-day">選択中：${sel.mmdd}(${sel.dow})［${scLabel}］</span>
+        <span class="ro-nums">
+          <span>費用 <strong>${fmtYen(tot)}</strong>（G ${fmtYen(sel.gSpend)} / M ${fmtYen(sel.mSpend)}）</span>
+          <span>クリック <strong>${sel.clicks}件</strong>${cpc ? '（@'+fmtYen(cpc)+'）' : ''}</span>
+          <span>新設CV <strong>${fmtNum(sel.cv)}件</strong>（${sel.subCv}）</span>
+        </span>
+      </div>
+      <div class="ro-q">${fmtChartReadoutQuery(sel.topQueries)}</div>`;
+    renderComboSvg(document.getElementById("active-chart-svg"), rows7d, {
+      selectedIndex: st.idx7d,
+      onSelect: (idx) => { st.idx7d = idx; renderMuratsu(); }
+    });
+  } else {
+    const m = d[st.monthKey];
+    if (st.idxMonth >= m.daily.length) st.idxMonth = m.daily.length - 1;
+    const mRows = m.daily.map(day => ({
+      mmdd: day.mmdd, dow: day.dow, gSpend: day.google_spend, mSpend: day.meta_spend,
+      clicks: day.clicks, cv: day.cv,
+      subCv: `予約${fmtNum(day.web_cv)}・電話${fmtNum(day.tel_cv)}・LINE${fmtNum(day.line_cv)}`,
+      topQueries: day.top_queries || []
+    }));
+    const sel = mRows[st.idxMonth];
+
+    const catRowsHtml = ["矯正", "審美セラミック", "ホワイトニング"].map(cat => {
+      const c = m.categories[cat];
+      const gPct = Math.round(c.google_spend / c.google_budget * 100);
+      return `
+        <tr class="num">
+          <td>${cat}</td>
+          <td><strong>${fmtYen(c.spend)}</strong></td>
+          <td>${fmtYen(c.google_spend)}<br/><span class="sub-cpc">枠${gPct}%</span></td>
+          <td>${fmtYen(c.meta_spend)}</td>
+          <td><span class="hl-mint">${fmtNum(c.cv)}件</span></td>
+        </tr>`;
+    }).join("");
+
+    const summaryBullets = st.monthKey === "mtd_dec"
+      ? `<ul class="nb-bullets">
+           <li>12/1〜14累計で福岡広告費 <strong>${fmtYen(m.spend)}</strong>（予算消化 G ${m.google_budget_pct}%・M ${m.meta_budget_pct}%）。</li>
+           <li>院新設CVは合計 ${redCircle(fmtNum(m.cv)+'件')}（予約 ${fmtNum(m.web_cv)}・電話 ${fmtNum(m.tel_cv)}・LINE ${fmtNum(m.line_cv)}）。</li>
+           <li>12/14午後の上限CPC ¥2,500設定以降、<span class="hl-mint">超高単価クリックは0回に抑制</span>。</li>
+         </ul>`
+      : `<ul class="nb-bullets">
+           <li>11/16自社切替〜11/30（15日間）で福岡広告費 <strong>${fmtYen(m.spend)}</strong> を消化。</li>
+           <li>院新設CVは合計 ${redCircle(fmtNum(m.cv)+'件')}（予約 ${fmtNum(m.web_cv)}・電話 ${fmtNum(m.tel_cv)}・LINE ${fmtNum(m.line_cv)}）。</li>
+           <li>新GTM・GA4・院所有ピクセル基盤への移行を完了。</li>
+         </ul>`;
+
+    document.getElementById("main-body").innerHTML = `
+      <div class="nb-sec-head" style="margin-bottom:12px">
+        <span class="washi-title">${escHtml(m.label)}</span>
+        <div class="scope-pills">
+          <button class="scope-pill ${st.monthKey==='mtd_dec'?'active':''}" onclick="state.muratsu.monthKey='mtd_dec';state.muratsu.idxMonth=ALL_DATA.muratsu.mtd_dec.daily.length-1;renderMuratsu()">12月度（途中）</button>
+          <button class="scope-pill ${st.monthKey==='nov_inhouse'?'active':''}" onclick="state.muratsu.monthKey='nov_inhouse';state.muratsu.idxMonth=ALL_DATA.muratsu.nov_inhouse.daily.length-1;renderMuratsu()">11月度（切替後確定）</button>
+        </div>
+      </div>
+
+      <div class="nb-kpi-grid num">
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>福岡 広告費計</span><span>${m.days_count}日間</span></div>
+          <div class="nb-kpi-val">${fmtYen(m.spend)}</div>
+          <div class="nb-kpi-sub">Google ${fmtYen(m.google_spend)}<br/>Meta ${fmtYen(m.meta_spend)}</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>月予算消化率</span><span>各枠80万</span></div>
+          <div class="nb-kpi-val">G ${m.google_budget_pct}%</div>
+          <div class="nb-kpi-sub">Meta ${m.meta_budget_pct}%<br/>（合計枠 160万円）</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>福岡 新設CV</span><span>速報</span></div>
+          <div class="nb-kpi-val">${redCircle(fmtNum(m.cv)+'件')}</div>
+          <div class="nb-kpi-sub">予約 ${fmtNum(m.web_cv)}・電話 ${fmtNum(m.tel_cv)}<br/>LINE ${fmtNum(m.line_cv)}</div>
+        </div>
+        <div class="nb-kpi-cell">
+          <div class="nb-kpi-label"><span>別枠：壱岐対馬</span><span>検索4本</span></div>
+          <div class="nb-kpi-val">${fmtYen(m.iki_tsushima.spend)}</div>
+          <div class="nb-kpi-sub">${m.iki_tsushima.clicks}クリック<br/>新設CV ${fmtNum(m.iki_tsushima.cv)}件</div>
+        </div>
+      </div>
+
+      ${renderStickyMaxCpc(m.top_queries, "期間内")}
+
+      <section class="nb-sec">
+        <div class="nb-sec-head"><span class="washi-title">1ヶ月の日次推移 ＆ 週ごとの集計（福岡3科目）</span></div>
+        <div class="graph-pad">
+          <div class="chart-readout num">
+            <div class="ro-head">
+              <span class="ro-sel-day">選択中：${sel.mmdd}(${sel.dow})</span>
+              <span class="ro-nums">
+                <span>費用 <strong>${fmtYen(sel.gSpend + sel.mSpend)}</strong></span>
+                <span>クリック <strong>${sel.clicks}件</strong></span>
+                <span>新設CV <strong>${fmtNum(sel.cv)}件</strong>（${sel.subCv}）</span>
+              </span>
+            </div>
+            <div class="ro-q">${fmtChartReadoutQuery(sel.topQueries)}</div>
+          </div>
+          <div class="svg-wrap"><svg id="active-chart-svg"></svg></div>
+          ${renderWeekTable(groupWeeks(mRows))}
+        </div>
+      </section>
+
+      <section class="nb-sec">
+        <div class="nb-sec-head"><span class="washi-title">科目別 月間まとめ（福岡3科目）</span></div>
+        <table class="nb-table">
+          <thead><tr><th>科目</th><th>合計費用</th><th>Google</th><th>Meta</th><th>新設CV</th></tr></thead>
+          <tbody>${catRowsHtml}</tbody>
+        </table>
+      </section>
+
+      <div class="ruled-grid-3">
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>総評</span></h3>
+          ${summaryBullets}
+        </div>
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>課題・注視点</span></h3>
+          <ul class="nb-bullets">
+            <li>許容CPA未設定のため、<span class="hl-main">予約・電話・LINEと実来院の院内突合</span>を蓄積する段階。</li>
+            <li>対象外語句（ティースジュエリー・歯茎ピーリング等）の排除と、<span class="red-under">専門サイト群の応答監視</span>を継続。</li>
+          </ul>
+        </div>
+        <div class="ruled-note-box">
+          <h3 class="ruled-note-title"><span>対策施策・方針</span></h3>
+          <ul class="nb-bullets">
+            <li>PF目標CPA＋上限CPC切替後の学習期間（〜12/20）は、<span class="hl-yellow">設定を動かさず推移を観察</span>。</li>
+            <li>2段階検索語句アラート（対象外1clk即時・他院名¥1,000到達時）で検索品質を維持。</li>
+          </ul>
+        </div>
+      </div>
+    `;
+    renderComboSvg(document.getElementById("active-chart-svg"), mRows, {
+      selectedIndex: st.idxMonth,
+      onSelect: (idx) => { st.idxMonth = idx; renderMuratsu(); }
+    });
+  }
+  document.getElementById("foot-prov").innerHTML = `取得日時: ${escHtml(d.retrieved_at)}<br/>${escHtml(d.provenance.google_cols)}<br/>${escHtml(d.provenance.meta_cols)}`;
+}
+
+function renderApp() {
+  renderHeaderAndAccordion();
+  document.getElementById("btn-daily").classList.toggle("active", activeMode === "daily");
+  document.getElementById("btn-monthly").classList.toggle("active", activeMode === "monthly");
+  if (activeClient === "vision24") {
+    renderVision24();
+  } else {
+    renderMuratsu();
+  }
+}
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (ALL_DATA.vision24 && ALL_DATA.muratsu) renderApp(); }, 150);
+});
+
+bootEncryptedNotebook();
+
+</script>
+</body>
+</html>
