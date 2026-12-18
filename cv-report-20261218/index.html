@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<title>広告レポートノート</title>
+<style id="shell-base-css">
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background-color: #ebe5d5;
+  color: #262420;
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  font-size: 15px; line-height: 1.6;
+}
+.gate-wrap { max-width: 620px; margin: 56px auto; padding: 0 16px; }
+.gate-card {
+  background: #fffdf7;
+  border: 1.5px solid #dcd3bc;
+  border-radius: 10px;
+  padding: 22px 24px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+.gate-title { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+.gate-sub { margin: 0; color: #59554b; font-size: 14px; }
+</style>
+<style id="report-css"></style>
+</head>
+<body>
+<div id="app-root">
+  <div class="gate-wrap">
+    <div class="gate-card">
+      <h2 class="gate-title">レポートを読み込んでいます…</h2>
+      <p class="gate-sub">暗号化データを復号中です。</p>
+    </div>
+  </div>
+</div>
+<script>
+(function() {
+  function b64ToBytes(b64) {
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+  function b64UrlToBytes(b64u) {
+    let s = b64u.replace(/-/g, '+').replace(/_/g, '/');
+    while (s.length % 4 !== 0) s += '=';
+    return b64ToBytes(s);
+  }
+  function renderGateError(title, msg) {
+    const root = document.getElementById('app-root');
+    root.innerHTML = '<div class="gate-wrap"><div class="gate-card"><h2 class="gate-title">' +
+      title + '</h2><p class="gate-sub">' + msg + '</p></div></div>';
+  }
+  async function boot() {
+    const hashStr = window.location.hash ? window.location.hash.slice(1) : '';
+    const params = new URLSearchParams(hashStr);
+    let keyStr = params.get('k') || '';
+    const storageKey = 'nb_rep_20261218_k';
+    if (keyStr) {
+      try { sessionStorage.setItem(storageKey, keyStr); } catch (_) {}
+    } else {
+      try { keyStr = sessionStorage.getItem(storageKey) || ''; } catch (_) {}
+    }
+    if (!keyStr) {
+      renderGateError('閲覧キーが必要です', '共有された専用リンク（末尾に #k=... が付いたURL）から開いてください。');
+      return;
+    }
+    try {
+      const rawKey = b64UrlToBytes(keyStr);
+      if (rawKey.length !== 32) throw new Error('Invalid key length');
+      const cryptoKey = await window.crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['decrypt']);
+      const resp = await fetch('../data/cv_report_20261218.enc?t=' + Date.now(), { cache: 'no-store' });
+      if (!resp.ok) throw new Error('HTTP ' + resp.status);
+      const env = await resp.json();
+      const decBuf = await window.crypto.subtle.decrypt(
+        { name: 'AES-GCM', iv: b64ToBytes(env.iv) },
+        cryptoKey,
+        b64ToBytes(env.ct)
+      );
+      const payload = JSON.parse(new TextDecoder('utf-8').decode(decBuf));
+      document.title = payload.title || '広告レポートノート';
+      document.getElementById('report-css').textContent = payload.css || '';
+      if (payload.body_class) document.body.className = payload.body_class;
+      document.getElementById('app-root').innerHTML = payload.body_html || '';
+      const sc = document.createElement('script');
+      sc.textContent = payload.script_js || '';
+      document.body.appendChild(sc);
+    } catch (e) {
+      renderGateError('データの復号に失敗しました', '共有された最新のリンク（#k=... 付きURL）から再度開いてください。');
+    }
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
