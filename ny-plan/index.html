@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>年末年始 広告運用・自動監視計画</title>
+<style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --surface-2: #f0f2f6;
+  --border: #d8dde6;
+  --ink: #171c26;
+  --sub: #525d70;
+  --muted: #768296;
+  --accent: #1d5bd6;
+  --accent-soft: rgba(29, 91, 214, 0.10);
+  --c1: #b88300;
+  --c1-bg: #fff9e6;
+  --c1-border: #ead180;
+  --c2: #0e7490;
+  --c2-bg: #ecfeff;
+  --c2-border: #99e2f2;
+  --auto: #15803d;
+  --auto-bg: #eefbf3;
+  --auto-border: #a3e4bc;
+  --warn: #c92a2a;
+  --warn-bg: #fff2f2;
+  --warn-border: #f5bcbc;
+  --bar-track: #e2e6ee;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+body.dark {
+  --bg: #111318;
+  --surface: #1a1d24;
+  --surface-2: #232730;
+  --border: #323846;
+  --ink: #f1f3f7;
+  --sub: #a8b1c2;
+  --muted: #828c9e;
+  --accent: #5b9dff;
+  --accent-soft: rgba(91, 157, 255, 0.15);
+  --c1: #f2c94c;
+  --c1-bg: rgba(242, 201, 76, 0.10);
+  --c1-border: rgba(242, 201, 76, 0.35);
+  --c2: #56ccf2;
+  --c2-bg: rgba(86, 204, 242, 0.10);
+  --c2-border: rgba(86, 204, 242, 0.35);
+  --auto: #6fcf97;
+  --auto-bg: rgba(111, 207, 151, 0.10);
+  --auto-border: rgba(111, 207, 151, 0.35);
+  --warn: #ff7b7b;
+  --warn-bg: rgba(255, 107, 107, 0.10);
+  --warn-border: rgba(255, 107, 107, 0.35);
+  --bar-track: #343946;
+  --shadow: none;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.65;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 max(4vw, 16px); }
+header.hero {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 28px 0 22px;
+}
+.hero-top {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap;
+}
+.meta-kicker { font-size: 13px; color: var(--sub); font-weight: 600; margin: 0 0 6px; }
+h1 { font-size: clamp(22px, 3.4vw, 32px); line-height: 1.25; margin: 0 0 10px; font-weight: 800; }
+.lead { margin: 0; color: var(--sub); font-size: 14.5px; max-width: 85ch; }
+.top-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button, select, input { font: inherit; color: inherit; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 38px;
+}
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+nav.sticky-nav {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+nav.sticky-nav .wrap {
+  display: flex; gap: 6px; overflow-x: auto; white-space: nowrap; padding-top: 8px; padding-bottom: 8px;
+}
+nav.sticky-nav a {
+  text-decoration: none;
+  color: var(--sub);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+}
+nav.sticky-nav a:hover { background: var(--surface-2); color: var(--ink); }
+
+section.sec { padding: 32px 0; border-bottom: 1px solid var(--border); }
+h2.sec-title {
+  font-size: clamp(19px, 2.5vw, 24px);
+  margin: 0 0 6px;
+  font-weight: 800;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-desc { margin: 0 0 18px; color: var(--sub); font-size: 14px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 800px) { .grid-2 { grid-template-columns: minmax(0, 1fr); } }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.card.c1 { border-top: 4px solid var(--c1); }
+.card.c2 { border-top: 4px solid var(--c2); }
+
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  vertical-align: middle;
+}
+.pill.c1 { background: var(--c1-bg); border-color: var(--c1-border); color: var(--c1); }
+.pill.c2 { background: var(--c2-bg); border-color: var(--c2-border); color: var(--c2); }
+.pill.auto { background: var(--auto-bg); border-color: var(--auto-border); color: var(--auto); }
+.pill.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+
+.sched-banner {
+  margin: 10px 0 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14.5px;
+  background: var(--surface-2);
+}
+
+ul.clean-list { margin: 0; padding-left: 18px; display: grid; gap: 10px; }
+ul.clean-list li { padding-left: 2px; }
+.reason {
+  display: block;
+  margin-top: 3px;
+  font-size: 13.5px;
+  color: var(--sub);
+  background: var(--surface-2);
+  border-left: 3px solid var(--border);
+  padding: 5px 10px;
+  border-radius: 0 6px 6px 0;
+}
+
+.glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.gloss-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 13.5px;
+}
+.gloss-item b { display: block; color: var(--ink); margin-bottom: 2px; font-size: 14px; }
+.gloss-item span { color: var(--sub); }
+
+/* Phase overview bar */
+.phase-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+}
+@media (max-width: 860px) { .phase-strip { grid-template-columns: minmax(0, 1fr); } }
+.phase-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--muted);
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 13px;
+}
+.phase-box.highlight { border-top-color: var(--accent); background: var(--accent-soft); }
+.phase-box.auto { border-top-color: var(--auto); background: var(--auto-bg); }
+.phase-box small { display: block; font-weight: 700; color: var(--sub); margin-bottom: 2px; }
+.phase-box b { display: block; font-size: 13.5px; line-height: 1.35; }
+
+/* Filter bar */
+.filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.filter-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+/* Calendar timeline */
+.cal-list { display: grid; gap: 14px; }
+.cal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.cal-head {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.cal-date { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cal-title { font-size: 16px; font-weight: 700; margin-right: auto; }
+.cal-items { margin: 0; padding-left: 18px; display: grid; gap: 12px; }
+.who-tag { font-weight: 700; margin-right: 6px; }
+
+/* Rules & Simulator */
+.rule-list { display: grid; gap: 12px; margin-bottom: 24px; }
+.rule-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+.rule-box h3 { margin: 0 0 8px; font-size: 16px; font-weight: 800; }
+.no-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.no-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13.5px;
+}
+.no-card s { display: block; color: var(--warn); font-weight: 700; margin-bottom: 5px; text-decoration: line-through; }
+
+/* Simulator styles */
+.sim-shell {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  margin-top: 12px;
+}
+.sim-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+  padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+}
+.seg {
+  display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 9px; padding: 3px;
+}
+.seg button {
+  border: 0; background: none; padding: 6px 13px; border-radius: 6px;
+  cursor: pointer; color: var(--sub); font-size: 13.5px; font-weight: 600;
+}
+.seg button[aria-pressed="true"] {
+  background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+}
+.camp-box {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 15px; margin-bottom: 16px;
+}
+.ch { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: baseline; }
+.lvl {
+  font-size: 11.5px; color: var(--sub); border: 1px solid var(--border);
+  background: var(--surface); border-radius: 5px; padding: 1px 6px; margin-right: 6px;
+}
+.money { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
+.stack { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--bar-track); margin: 10px 0; }
+.stack span { height: 100%; transition: width .15s; }
+.tree { margin-left: 6px; border-left: 2px solid var(--border); padding-left: 14px; margin-top: 12px; }
+.as-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px; margin-bottom: 10px;
+}
+.ah { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 6px 10px; align-items: center; }
+.cnt { font-size: 13px; color: var(--sub); font-weight: 700; }
+.cnt.over { color: var(--warn); }
+input[type="range"] { width: 100%; accent-color: var(--accent); height: 28px; grid-column: 1 / -1; cursor: pointer; }
+.kv { grid-column: 1 / -1; display: flex; gap: 14px; flex-wrap: wrap; font-size: 13px; color: var(--sub); }
+.kv b { color: var(--ink); }
+.ads-list { margin-top: 8px; display: grid; gap: 6px; }
+.ad-row {
+  display: grid; grid-template-columns: 5px minmax(0,1fr) auto; gap: 10px; align-items: center;
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px;
+}
+.ad-row > i { align-self: stretch; border-radius: 3px; }
+.ad-row.off { opacity: 0.68; }
+.ad-row .nm { font-size: 13.5px; font-weight: 700; display: block; }
+.ad-row .mt { font-size: 12px; color: var(--sub); display: block; }
+.ad-row select {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 8px; font-size: 13px; min-height: 34px;
+}
+.share-bar { height: 5px; border-radius: 3px; background: var(--bar-track); margin-top: 4px; overflow: hidden; }
+.share-bar span { display: block; height: 100%; background: var(--accent); }
+.sim-warn { color: var(--warn); font-size: 12.5px; font-weight: 700; grid-column: 1 / -1; }
+details.tray summary { cursor: pointer; color: var(--sub); font-size: 13.5px; font-weight: 600; padding: 6px 0; }
+
+.never-box {
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-top: 18px;
+}
+.never-box h3 { margin: 0 0 8px; color: var(--warn); font-size: 16px; }
+
+footer.foot { padding: 28px 0 48px; color: var(--sub); font-size: 13px; }
+footer.foot ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+
+@media print {
+  nav.sticky-nav, .top-actions, .filter-bar { display: none !important; }
+  body { background: #fff; color: #000; font-size: 12pt; }
+  .card, .cal-card, .rule-box, .sim-shell { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="wrap" style="padding:48px 16px">
+    <div class="card">
+      <h2 style="margin:0 0 8px">読み込み中...</h2>
+      <p style="margin:0;color:var(--sub)">データを復号して表示しています。</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const SIM_COLS = ['#2563eb', '#0d9488', '#d97706', '#7c3aed'];
+const MAX_ADS = 5, STEP_YEN = 100, MONTH_DAYS = 30.4;
+let DATA = null;
+let calFilter = 'all';
+let simState = null;
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function yen(n) { return Math.round(n).toLocaleString('ja-JP') + '円'; }
+function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+function initSimState() {
+  simState = {
+    client: 'c1',
+    view: 'plan',
+    plan: clone(DATA.meta_rules.simulator_plan)
+  };
+}
+
+function renderAll(shareUrlForLocal) {
+  const m = DATA.meta;
+  const root = document.getElementById('root');
+  root.innerHTML = `
+    <header class="hero">
+      <div class="wrap">
+        <div class="hero-top">
+          <div>
+            <p class="meta-kicker">${esc(m.updated_at)} ／ ${esc(m.subtitle)}</p>
+            <h1>${esc(m.title)}</h1>
+          </div>
+          <div class="top-actions">
+            ${shareUrlForLocal ? `<button class="btn btn-primary" id="btn-copy-url">共有用WebページURLをコピー</button>` : ''}
+            <button class="btn" id="btn-theme">ダーク / ライト切替</button>
+            <button class="btn" onclick="window.print()">印刷 / PDF保存</button>
+          </div>
+        </div>
+        <p class="lead">${esc(m.summary_lead)}</p>
+      </div>
+    </header>
+
+    <nav class="sticky-nav" aria-label="目次">
+      <div class="wrap">
+        <a href="#sec-premise">1. 稼働前提・用語</a>
+        <a href="#sec-calendar">2. 年末年始 施策カレンダー</a>
+        <a href="#sec-meta">3. Meta広告 配分ルール＆シミュレーター</a>
+        <a href="#sec-autopilot">4. オートパイロット（無人自動操作）仕様</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+      <section class="sec" id="sec-premise">
+        <h2 class="sec-title">1. 年末年始の稼働前提 ＆ 基本用語</h2>
+        <p class="sec-desc">2事業の営業スケジュールに応じた広告稼働の前提と、本資料で使う用語の定義。</p>
+        <div class="grid-2">
+          ${DATA.premises.map(p => `
+            <div class="card ${esc(p.theme)}">
+              <span class="pill ${esc(p.theme)}">${esc(p.badge)}</span>
+              <div class="sched-banner">${esc(p.schedule_headline)}</div>
+              <ul class="clean-list">
+                ${p.bullets.map(b => `
+                  <li>
+                    <strong>${esc(b.action)}</strong>
+                    <span class="reason">理由：${esc(b.reason)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+
+        <details style="margin-top:16px" open>
+          <summary style="cursor:pointer;font-weight:700;font-size:14px;color:var(--sub);padding:6px 0">用語の補足（第三者確認用）</summary>
+          <div class="glossary-grid">
+            ${DATA.glossary.map(g => `
+              <div class="gloss-item">
+                <b>${esc(g[0])}</b>
+                <span>${esc(g[1])}</span>
+              </div>
+            `).join('')}
+          </div>
+        </details>
+      </section>
+
+      <section class="sec" id="sec-calendar">
+        <h2 class="sec-title">2. 年末年始 施策カレンダー（12/18 〜 1/12）</h2>
+        <p class="sec-desc">時系列の作業一覧。「誰が・いつ・何を行い、なぜその手順にするか」を記載。ボタンで対象事業の絞り込みが可能。</p>
+
+        <div class="phase-strip">
+          ${DATA.phases.map(ph => `
+            <div class="phase-box ${esc(ph[2])}">
+              <small>${esc(ph[0])}</small>
+              <b>${esc(ph[1])}</b>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="カレンダー絞り込み">
+          <button class="filter-btn" data-f="all" aria-pressed="true">すべて表示</button>
+          <button class="filter-btn" data-f="c1" aria-pressed="false">${esc(DATA.client_labels.c1)}のみ</button>
+          <button class="filter-btn" data-f="c2" aria-pressed="false">${esc(DATA.client_labels.c2)}のみ</button>
+          <button class="filter-btn" data-f="auto" aria-pressed="false">オートパイロット（自動操作）のみ</button>
+          <button class="filter-btn" data-f="manual" aria-pressed="false">人の判断・操作のみ</button>
+        </div>
+
+        <div class="cal-list" id="cal-container"></div>
+      </section>
+
+      <section class="sec" id="sec-meta">
+        <h2 class="sec-title">3. Meta広告 配分・クリエイティブ運用の全ルール</h2>
+        <p class="sec-desc">米国Meta広告10.7万本の調査から「考え方」のみを採用し、当社の予算規模・法規制に合わせて定めた運用ルール。</p>
+
+        <div class="rule-list">
+          ${DATA.meta_rules.core_principles.map(r => `
+            <div class="rule-box">
+              <h3>${esc(r.title)}</h3>
+              <ul class="clean-list">
+                <li>
+                  <strong>やること：</strong>${esc(r.do)}
+                  <span class="reason">理由：${esc(r.why)}</span>
+                </li>
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+
+        <h3 style="font-size:16.5px;margin:0 0 10px;font-weight:800">調査の主張のうち「当社では採用しないもの」と理由</h3>
+        <div class="no-grid">
+          ${DATA.meta_rules.not_adopted.map(n => `
+            <div class="no-card">
+              <s>${esc(n.claim)}</s>
+              <div><strong>採らない理由：</strong>${esc(n.why_not)}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <h3 style="font-size:17px;margin:0 0 6px;font-weight:800">Meta広告 配分シミュレーター（現状CBO ⇄ 移行案ABO）</h3>
+        <p class="sec-desc" style="margin-bottom:10px">「案（ABO）」ではスライダーで広告セット予算を動かすとキャンペーン合計を固定したまま自動再計算され、広告ごとの配信先・停止も試算できる。</p>
+        <div class="sim-shell">
+          <div class="sim-bar">
+            <div class="seg" role="group" aria-label="事業切替">
+              <button id="sim-c1" aria-pressed="true">${esc(DATA.client_labels.c1)}</button>
+              <button id="sim-c2" aria-pressed="false">${esc(DATA.client_labels.c2)}</button>
+            </div>
+            <div class="seg" role="group" aria-label="構成切替">
+              <button id="sim-plan" aria-pressed="true">移行案（ABO・5本上限）</button>
+              <button id="sim-now" aria-pressed="false">現状（CBO）</button>
+            </div>
+            <button class="btn" id="sim-reset">初期案に戻す</button>
+          </div>
+          <div id="sim-head" style="margin-bottom:10px;font-size:14px;color:var(--sub)"></div>
+          <div id="sim-body"></div>
+        </div>
+      </section>
+
+      <section class="sec" id="sec-autopilot">
+        <h2 class="sec-title">4. オートパイロット（PCシャットダウン中の自律操作）仕様と安全ロック</h2>
+        <p class="sec-desc">${esc(DATA.autopilot.intro)}</p>
+
+        <div class="rule-list">
+          ${DATA.autopilot.tasks.map(t => `
+            <div class="rule-box">
+              <h3><span class="pill auto" style="margin-right:6px">自動稼働</span>${esc(t.name)}</h3>
+              <ul class="clean-list">
+                ${t.bullets.map(b => {
+                  if (b.startsWith('理由：')) {
+                    return `<li style="list-style:none;margin-left:-18px"><span class="reason">${esc(b)}</span></li>`;
+                  }
+                  return `<li>${esc(b)}</li>`;
+                }).join('')}
+              </ul>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="never-box">
+          <h3>オートパイロットが「絶対に勝手に行わないこと」（暴走防止の境界線）</h3>
+          <ul class="clean-list">
+            ${DATA.autopilot.never_do.map(x => `<li><strong>${esc(x)}</strong></li>`).join('')}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <strong style="display:block;margin-bottom:8px;color:var(--ink)">出典・運用上の注記</strong>
+        <ul>
+          ${DATA.footer_notes.map(f => `<li>${esc(f)}</li>`).join('')}
+        </ul>
+      </div>
+    </footer>
+  `;
+
+  document.getElementById('btn-theme').onclick = () => {
+    document.body.classList.toggle('dark');
+  };
+
+  if (shareUrlForLocal) {
+    const copyBtn = document.getElementById('btn-copy-url');
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrlForLocal);
+        copyBtn.textContent = 'コピー完了（そのままChatwork等に貼付可）';
+        setTimeout(() => { copyBtn.textContent = '共有用WebページURLをコピー'; }, 3000);
+      } catch (_) {
+        prompt('以下のURLをコピーして共有してください:', shareUrlForLocal);
+      }
+    };
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.onclick = () => {
+      calFilter = btn.getAttribute('data-f');
+      document.querySelectorAll('.filter-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderCalendar();
+    };
+  });
+
+  bindSimEvents();
+  renderCalendar();
+  renderSim();
+}
+
+function renderCalendar() {
+  const box = document.getElementById('cal-container');
+  const rows = DATA.calendar.filter(c => calFilter === 'all' || c.tags.includes(calFilter));
+  box.innerHTML = rows.map(c => {
+    const filteredItems = c.items.filter(it => {
+      if (calFilter === 'all') return true;
+      if (calFilter === 'auto') return it.mode === 'オートパイロット';
+      if (calFilter === 'manual') return it.mode !== 'オートパイロット';
+      if (calFilter === 'c1') return it.client === 'c1' || it.client === 'all';
+      if (calFilter === 'c2') return it.client === 'c2' || it.client === 'all';
+      return true;
+    });
+    const itemsToShow = filteredItems.length ? filteredItems : c.items;
+    const badgeCls = c.tags.includes('auto') && c.tags.length === 3 && c.label.includes('無人') ? 'auto' : '';
+    return `
+      <div class="cal-card">
+        <div class="cal-head">
+          <span class="cal-date">${esc(c.date)}</span>
+          <span class="pill ${badgeCls}">${esc(c.label)}</span>
+          <span class="cal-title">${esc(c.title)}</span>
+        </div>
+        <ul class="cal-items">
+          ${itemsToShow.map(it => {
+            const pCls = it.mode === 'オートパイロット' ? 'auto' : (it.client === 'c1' ? 'c1' : (it.client === 'c2' ? 'c2' : ''));
+            return `
+              <li>
+                <span class="pill ${pCls}" style="margin-right:6px">${esc(it.mode)}</span>
+                <span class="who-tag">[${esc(it.who)}]</span>
+                ${esc(it.text)}
+                <span class="reason">理由：${esc(it.reason)}</span>
+              </li>
+            `;
+          }).join('')}
+        </ul>
+      </div>
+    `;
+  }).join('');
+}
+
+function simKvHtml(c, s, n) {
+  const per = n ? s.b / n : 0;
+  return `<span>日予算 <b class="money">${yen(s.b)}</b></span>` +
+         `<span>割合 <b>${Math.round(s.b / c.budget * 100)}%</b></span>` +
+         `<span>1本あたり <b class="money">${n ? yen(per) + '/日' : '—'}</b></span>` +
+         `<span>14日で1本 <b class="money">${n ? yen(per * 14) : '—'}</b></span>` +
+         `<span>月換算 <b class="money">${yen(s.b * MONTH_DAYS)}</b></span>`;
+}
+
+function setSimBudget(ci, si, v) {
+  const c = simState.plan[simState.client][ci];
+  const others = c.sets.map((_, k) => k).filter(k => k !== si);
+  v = Math.min(Math.max(0, Math.round(v / STEP_YEN) * STEP_YEN), c.budget);
+  let rest = c.budget - v;
+  const cur = others.reduce((a, k) => a + c.sets[k].b, 0);
+  others.forEach(k => {
+    c.sets[k].b = cur > 0
+      ? Math.round(c.sets[k].b / cur * rest / STEP_YEN) * STEP_YEN
+      : Math.round(rest / others.length / STEP_YEN) * STEP_YEN;
+  });
+  c.sets[si].b = v;
+  const diff = c.budget - c.sets.reduce((a, s) => a + s.b, 0);
+  if (diff && others.length) {
+    const k = others.reduce((m, idx) => c.sets[idx].b > c.sets[m].b ? idx : m, others[0]);
+    c.sets[k].b += diff;
+  } else if (diff) {
+    c.sets[si].b += diff;
+  }
+}
+
+function renderSim() {
+  document.getElementById('sim-c1').setAttribute('aria-pressed', String(simState.client === 'c1'));
+  document.getElementById('sim-c2').setAttribute('aria-pressed', String(simState.client === 'c2'));
+  document.getElementById('sim-plan').setAttribute('aria-pressed', String(simState.view === 'plan'));
+  document.getElementById('sim-now').setAttribute('aria-pressed', String(simState.view === 'now'));
+  document.getElementById('sim-reset').style.visibility = simState.view === 'plan' ? 'visible' : 'hidden';
+
+  const camps = simState.plan[simState.client];
+  const total = camps.reduce((a, c) => a + c.budget, 0);
+  const onCount = camps.reduce((a, c) => a + c.ads.filter(x => x[2] >= 0).length, 0);
+  const nowObj = DATA.meta_rules.simulator_now[simState.client];
+  const nowCount = nowObj.camps.reduce((a, c) => a + c.sets.reduce((b, s) => b + s.ads.length, 0), 0);
+
+  document.getElementById('sim-head').innerHTML =
+    `キャンペーン日予算合計（固定）：<b style="color:var(--ink)">${yen(total)}/日</b>（月 約${yen(total * MONTH_DAYS)}） ／ ` +
+    `配信中の広告本数：現状 <b>${nowCount}本</b> → 移行案 <b style="color:var(--ink)">${onCount}本</b>`;
+
+  const body = document.getElementById('sim-body');
+  if (simState.view === 'now') {
+    body.innerHTML = `<p style="font-size:13px;color:var(--sub);margin:0 0 12px">${esc(nowObj.note)}</p>` +
+      nowObj.camps.map(c => `
+        <div class="camp-box">
+          <div class="ch">
+            <h4 style="margin:0;font-size:16px"><span class="lvl">キャンペーン</span>${esc(c.name)}</h4>
+            <span class="money">CBO ${yen(c.budget)}/日</span>
+          </div>
+          <div class="tree">
+            ${c.sets.map(s => `
+              <div class="as-box">
+                <div class="ah">
+                  <b><span class="lvl">広告セット</span>${esc(s.name)}</b>
+                  <span class="cnt ${s.ads.length > MAX_ADS ? 'over' : ''}">${s.ads.length}/${MAX_ADS}本</span>
+                  ${s.ads.length > MAX_ADS ? `<div class="sim-warn">上限の${MAX_ADS}本を超過しているため予算が分散している</div>` : ''}
+                </div>
+                <div class="ads-list">
+                  ${s.ads.map(a => `
+                    <div class="ad-row">
+                      <i style="background:var(--muted)"></i>
+                      <div>
+                        <span class="nm">${esc(a[0])}</span>
+                        <span class="mt">${esc(a[2])}</span>
+                        ${a[1] != null ? `<div class="share-bar"><span style="width:${a[1]}%"></span></div>` : ''}
+                      </div>
+                      <span class="money" style="font-size:13px">${a[1] != null ? a[1] + '%' : '—'}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    return;
+  }
+
+  body.innerHTML = camps.map((c, ci) => {
+    const sum = c.sets.reduce((a, s) => a + s.b, 0);
+    const offAds = c.ads.map((a, ai) => [a, ai]).filter(x => x[0][2] < 0);
+    return `
+      <div class="camp-box">
+        <div class="ch">
+          <h4 style="margin:0;font-size:16px"><span class="lvl">キャンペーン</span>${esc(c.name)}</h4>
+          <span class="money">ABO 合計 ${yen(sum)}/日（固定）</span>
+        </div>
+        <div class="stack">
+          ${c.sets.map((s, si) => `<span id="sk-${ci}-${si}" style="width:${s.b / c.budget * 100}%;background:${SIM_COLS[si % SIM_COLS.length]}"></span>`).join('')}
+        </div>
+        <div class="tree">
+          ${c.sets.map((s, si) => {
+            const activeAds = c.ads.map((a, ai) => [a, ai]).filter(x => x[0][2] === si);
+            const n = activeAds.length;
+            const per = n ? s.b / n : 0;
+            return `
+              <div class="as-box">
+                <div class="ah">
+                  <b><span class="lvl">広告セット</span><i style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${SIM_COLS[si % SIM_COLS.length]};margin-right:6px"></i>${esc(s.name)}</b>
+                  <span class="cnt ${n > MAX_ADS ? 'over' : ''}">${n}/${MAX_ADS}本</span>
+                  <input type="range" id="sr-${ci}-${si}" min="0" max="${c.budget}" step="${STEP_YEN}" value="${s.b}" aria-label="${esc(c.name)} ${esc(s.name)} 日予算">
+                  <div class="kv" id="skv-${ci}-${si}">${simKvHtml(c, s, n)}</div>
+                  ${n > MAX_ADS ? `<div class="sim-warn">上限の${MAX_ADS}本を超過。いずれかを停止にする</div>` : ''}
+                  ${!n && s.b > 0 ? `<div class="sim-warn">配信広告が0本なのに予算が割り当てられている</div>` : ''}
+                </div>
+                <div class="ads-list">
+                  ${n ? activeAds.map(([a, ai]) => simAdRowHtml(c, ci, a, ai, si, per)).join('') : '<p style="margin:0;font-size:13px;color:var(--sub)">配信中の広告なし</p>'}
+                </div>
+              </div>
+            `;
+          }).join('')}
+          ${offAds.length ? `
+            <details class="tray">
+              <summary>停止にする広告 ${offAds.length}本（クリックで展開・広告セットへ戻す試算も可能）</summary>
+              <div class="ads-list">${offAds.map(([a, ai]) => simAdRowHtml(c, ci, a, ai, -1, 0)).join('')}</div>
+            </details>
+          ` : ''}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function simAdRowHtml(c, ci, a, ai, si, per) {
+  const col = si < 0 ? 'var(--muted)' : SIM_COLS[si % SIM_COLS.length];
+  return `
+    <div class="ad-row ${si < 0 ? 'off' : ''}">
+      <i style="background:${col}"></i>
+      <div>
+        <span class="nm">${esc(a[0])}</span>
+        <span class="mt">${esc(a[1])}</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+        ${si >= 0 ? `<span class="money sim-per" style="font-size:13px">${yen(per)}/日</span>` : ''}
+        <select id="ss-${ci}-${ai}" aria-label="${esc(a[0])} の配信先">
+          ${c.sets.map((s, k) => `<option value="${k}" ${k === si ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}
+          <option value="-1" ${si < 0 ? 'selected' : ''}>停止</option>
+        </select>
+      </div>
+    </div>
+  `;
+}
+
+function bindSimEvents() {
+  document.getElementById('sim-c1').onclick = () => { simState.client = 'c1'; renderSim(); };
+  document.getElementById('sim-c2').onclick = () => { simState.client = 'c2'; renderSim(); };
+  document.getElementById('sim-plan').onclick = () => { simState.view = 'plan'; renderSim(); };
+  document.getElementById('sim-now').onclick = () => { simState.view = 'now'; renderSim(); };
+  document.getElementById('sim-reset').onclick = () => {
+    simState.plan[simState.client] = clone(DATA.meta_rules.simulator_plan[simState.client]);
+    renderSim();
+  };
+  const body = document.getElementById('sim-body');
+  body.addEventListener('input', e => {
+    const m = e.target.id.match(/^sr-(\d+)-(\d+)$/);
+    if (!m) return;
+    const ci = +m[1], si = +m[2];
+    setSimBudget(ci, si, +e.target.value);
+    const c = simState.plan[simState.client][ci];
+    c.sets.forEach((s, idx) => {
+      const r = document.getElementById(`sr-${ci}-${idx}`);
+      if (r && r !== e.target) r.value = s.b;
+      const bar = document.getElementById(`sk-${ci}-${idx}`);
+      if (bar) bar.style.width = (s.b / c.budget * 100) + '%';
+      const n = c.ads.filter(a => a[2] === idx).length;
+      const kvEl = document.getElementById(`skv-${ci}-${idx}`);
+      if (kvEl) kvEl.innerHTML = simKvHtml(c, s, n);
+      c.ads.forEach((a, ai) => {
+        if (a[2] === idx) {
+          const sel = document.getElementById(`ss-${ci}-${ai}`);
+          const perEl = sel?.parentElement?.querySelector('.sim-per');
+          if (perEl) perEl.textContent = yen(n ? s.b / n : 0) + '/日';
+        }
+      });
+    });
+  });
+  body.addEventListener('change', e => {
+    if (/^sr-/.test(e.target.id)) { renderSim(); return; }
+    const m = e.target.id.match(/^ss-(\d+)-(\d+)$/);
+    if (!m) return;
+    simState.plan[simState.client][+m[1]].ads[+m[2]][2] = +e.target.value;
+    renderSim();
+  });
+}
+
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+function b64UrlToBytes(b64u) {
+  let s = b64u.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4 !== 0) s += '=';
+  return b64ToBytes(s);
+}
+async function bootEncrypted() {
+  const hashStr = window.location.hash ? window.location.hash.slice(1) : '';
+  const params = new URLSearchParams(hashStr);
+  let keyStr = params.get('k') || '';
+  if (keyStr) {
+    try { sessionStorage.setItem('ny_plan_view_k', keyStr); } catch (_) {}
+  } else {
+    try { keyStr = sessionStorage.getItem('ny_plan_view_k') || ''; } catch (_) {}
+  }
+  const root = document.getElementById('root');
+  if (!keyStr) {
+    root.innerHTML = '<div class="wrap" style="padding:48px 16px"><div class="card"><h2 style="margin:0 0 8px">閲覧キーが必要です</h2><p style="margin:0;color:var(--sub)">共有された専用リンク（末尾に #k=... が付いたURL）から開いてください。</p></div></div>';
+    return;
+  }
+  try {
+    const rawKey = b64UrlToBytes(keyStr);
+    const cryptoKey = await window.crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['decrypt']);
+    const resp = await fetch('../data/ny_plan_2026.enc?t=' + Date.now(), { cache: 'no-store' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const env = await resp.json();
+    const decBuf = await window.crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64ToBytes(env.iv) },
+      cryptoKey,
+      b64ToBytes(env.ct)
+    );
+    DATA = JSON.parse(new TextDecoder('utf-8').decode(decBuf));
+    initSimState();
+    renderAll('');
+  } catch (e) {
+    root.innerHTML = '<div class="wrap" style="padding:48px 16px"><div class="card"><h2 style="margin:0 0 8px">データの復号に失敗しました</h2><p style="margin:0;color:var(--sub)">共有された最新のリンクから再度開いてください。</p></div></div>';
+  }
+}
+bootEncrypted();
+
+</script>
+</body>
+</html>
