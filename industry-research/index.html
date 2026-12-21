@@ -144,14 +144,14 @@ function renderApp(DATA){
   document.getElementById("app").innerHTML = `
     <header class="hero">
       <div class="hero-badges">
-        <span class="badge">日本国内 主要11業界</span>
+        <span class="badge">日本国内 主要12業界</span>
         <span class="badge">imozuru ${DATA.meta.imozuru_gear}</span>
         <span class="badge">WordStream 2026 全23業界実データ接地</span>
       </div>
       <h1>${DATA.meta.title}</h1>
       <p>各業界の運用特色、主要指標（CPC / CVR / CPA / CTR）の相場レンジ、運用難易度（法規制・競合性）、月ごとの広告費モデルと一次原典（imozuru保存済）を一覧比較できる共有レポートです。</p>
       <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-label">国内調査対象</div><div class="kpi-val">11 業界</div><div class="kpi-sub">BtoC物販・来店・高関与・BtoB</div></div>
+        <div class="kpi-card"><div class="kpi-label">国内調査対象</div><div class="kpi-val">12 業界</div><div class="kpi-sub">BtoC物販・来店・高関与・BtoB</div></div>
         <div class="kpi-card"><div class="kpi-label">国内 CPC目安</div><div class="kpi-val">30〜2,500円</div><div class="kpi-sub">最安: EC / 最高: 金融・保険</div></div>
         <div class="kpi-card"><div class="kpi-label">米国2026 平均CPL</div><div class="kpi-val">${ws.avg_cpl}</div><div class="kpi-sub">CTR ${ws.avg_ctr} / CPC ${ws.avg_cpc} / CVR ${ws.avg_cvr}</div></div>
         <div class="kpi-card"><div class="kpi-label">代行手数料 標準</div><div class="kpi-val">広告費の 20%</div><div class="kpi-sub">自動入札学習: 目標CPA×30倍/月</div></div>
@@ -212,7 +212,7 @@ function renderApp(DATA){
     </section>
     <section class="panel" id="panel-cards">
       <div class="controls"><div class="chip-group" id="cardCategoryFilters">
-        <button class="chip active" data-cat="all">すべて（11）</button>
+        <button class="chip active" data-cat="all">すべて（12）</button>
         <button class="chip" data-cat="ec">BtoC物販</button>
         <button class="chip" data-cat="local">BtoC来店・地域</button>
         <button class="chip" data-cat="high">BtoC高関与</button>
@@ -302,7 +302,7 @@ function renderApp(DATA){
     let g="";
     [0,50,100,150,200].forEach(vx=>{const tx=x(vx);g+=`<line x1="${tx}" y1="${pT}" x2="${tx}" y2="${h-pB}" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="${tx}" y="${h-22}" font-size="11" fill="#64748b" text-anchor="middle">${vx}万円</text>`;});
     [2.5,3,3.5,4,4.5,5].forEach(vy=>{const ty=y(vy);g+=`<line x1="${pL}" y1="${ty}" x2="${w-pR}" y2="${ty}" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="${pL-10}" y="${ty+4}" font-size="11" fill="#64748b" text-anchor="end">${vy.toFixed(1)}</text>`;});
-    const off={clinic:[0,-18],finance:[0,26],realestate:[0,-22],b2b_saas:[0,22],legal:[0,-18],hr:[0,22],beauty_salon:[0,-16],travel:[0,20],ec:[0,-20],education:[0,20],restaurant:[12,-16]};
+    const off={clinic:[0,-18],finance:[0,26],realestate:[0,-22],b2b_saas:[0,22],legal:[0,-18],hr:[0,22],beauty_salon:[0,-16],travel:[0,20],ec:[0,-20],education:[0,20],restaurant:[12,-16],gym:[0,22]};
     const pts=INDUSTRIES.map(d=>{const cx=x(d.budgetMid),cy=y(d.difficulty),r=Math.max(9,Math.min(26,d.cpaMid/1200)),col=CAT_META[d.category].color,[ox,oy]=off[d.id]||[0,-18];return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" opacity=".72" stroke="#fff" stroke-width="2"/><text x="${cx+ox}" y="${cy+oy}" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">${d.name}</text>`;}).join("");
     document.getElementById("chartScatter").innerHTML=`<svg viewBox="0 0 ${w} ${h}">${g}${pts}</svg>`;
   }
