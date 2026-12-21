@@ -123,6 +123,8 @@
     border-radius: 999px;
     color: #fff;
     margin-bottom: 8px;
+    max-width: 100%;
+    line-height: 1.35;
   }
   .pill-navy  { background: #1E293B; }
   .pill-good  { background: linear-gradient(90deg, #0D9488, #059669); }
@@ -134,9 +136,9 @@
   .sec-alert .sec-title { color: var(--alert-dark); }
   .sec-sub { font-size: 13.5px; color: var(--sub); font-weight: 700; margin-top: 4px; }
 
-  .grid-2 { display: grid; grid-template-columns: 5fr 6fr; gap: 20px; margin-top: 20px; }
-  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
-  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+  .grid-2 { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 20px; margin-top: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
 
   .card {
     background: #FFFFFF;
@@ -144,6 +146,7 @@
     padding: 20px;
     border: 1.5px solid var(--border);
     box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    min-width: 0;
   }
   .card-good { border: 2px solid var(--good-border); box-shadow: 0 6px 18px rgba(13, 148, 136, 0.08); }
   .card-good-soft { background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%); border: 2px solid #34D399; }
@@ -179,7 +182,7 @@
   .kpi-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #99F6E4; }
   .kpi-val { font-size: 28px; font-weight: 900; color: #0F766E; line-height: 1.1; }
 
-  .funnel-row { display: grid; grid-template-columns: 125px 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .funnel-row { display: grid; grid-template-columns: 125px minmax(0, 1fr); gap: 10px; align-items: center; margin-bottom: 10px; }
   .donut-row { display: flex; align-items: center; gap: 16px; margin: 14px 0; }
 
   details.data-acc {
@@ -236,13 +239,17 @@
   .hidden { display: none !important; }
 
   @media (max-width: 960px) {
-    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: minmax(0, 1fr); }
     .sec-block { padding: 20px 16px; }
   }
   @media (max-width: 560px) {
+    .topbar-inner { flex-direction: column; align-items: stretch; gap: 8px; }
+    .nav-tabs { width: 100%; max-width: 100%; }
+    .action-btns { width: 100%; justify-content: flex-end; }
     .gauge-wrap, .donut-row { flex-direction: column; align-items: flex-start; }
-    .mini-split { grid-template-columns: 1fr; }
-    .funnel-row { grid-template-columns: 1fr; gap: 4px; }
+    .mini-split { grid-template-columns: minmax(0, 1fr); }
+    .funnel-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .card { padding: 16px 14px; }
   }
   @media print {
     .topbar, .toast { display: none !important; }
@@ -360,9 +367,9 @@ function renderReport(shareUrlOverride) {
               <span style="font-size:13px;font-weight:900;color:#991B1B;">${esc(m.cv_reality.title)}</span>
               <span class="tag tag-alert">${esc(m.cv_reality.alert_tag)}</span>
             </div>
-            <div style="display:flex;height:32px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:900;color:#fff;">
+            <div style="display:flex;height:32px;border-radius:8px;overflow:hidden;font-size:11.5px;font-weight:900;color:#fff;">
               ${m.cv_reality.segments.map(sg => `
-                <div style="width:${sg.pct}%;background:${sg.color};display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 4px;">${esc(sg.label)}</div>
+                <div style="width:${sg.pct}%;min-width:54px;background:${sg.color};display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 4px;">${esc(sg.label)}</div>
               `).join('')}
             </div>
             <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:11.5px;color:var(--sub);font-weight:700;">
@@ -506,8 +513,8 @@ function renderReport(shareUrlOverride) {
               return `
                 <div class="funnel-row">
                   <div style="font-size:12.5px;font-weight:800;color:#334155;">${esc(st.step)}</div>
-                  <div style="background:#F1F5F9;border-radius:8px;height:30px;overflow:hidden;">
-                    <div style="width:${st.pct}%;height:100%;background:${bgCol};color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;padding:0 12px;white-space:nowrap;">
+                  <div style="background:#F1F5F9;border-radius:8px;min-height:30px;overflow:hidden;">
+                    <div style="width:${st.pct}%;min-height:30px;background:${bgCol};color:#fff;font-size:11.8px;font-weight:800;display:flex;align-items:center;padding:5px 10px;line-height:1.3;">
                       ${esc(st.bar_text)} ｜ ${esc(st.detail)}
                     </div>
                   </div>
