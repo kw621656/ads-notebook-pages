@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ads Research Notebook</title>
+  <style>
+    :root {
+      --bg:#f4f6fa;--surface:#fff;--surface-alt:#f8fafc;--border:#e2e8f0;--border-strong:#cbd5e1;
+      --text:#0f172a;--text-muted:#475569;--text-light:#64748b;
+      --primary:#2563eb;--primary-soft:#eff6ff;--teal:#0d9488;--teal-soft:#f0fdfa;
+      --amber:#d97706;--amber-soft:#fffbeb;--rose:#e11d48;--rose-soft:#fff1f2;
+      --violet:#7c3aed;--violet-soft:#f5f3ff;
+      --shadow-sm:0 1px 2px rgba(15,23,42,.05);--shadow-md:0 6px 20px rgba(15,23,42,.07);
+      --shadow-lg:0 20px 50px rgba(15,23,42,.16);--radius:14px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:var(--primary);text-decoration:none}a:hover{text-decoration:underline}
+    .container{max-width:1240px;margin:0 auto;padding:20px 16px 64px}
+    .lock-box{max-width:520px;margin:70px auto;background:#fff;border:1px solid var(--border);border-radius:16px;padding:28px;box-shadow:var(--shadow-md);text-align:center}
+    .hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#1d4ed8 100%);color:#fff;border-radius:18px;padding:26px 28px;box-shadow:var(--shadow-md);margin-bottom:18px}
+    .hero-badges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.24)}
+    .hero h1{font-size:24px;font-weight:800;margin-bottom:6px}
+    .hero p{font-size:13.5px;color:rgba(248,250,252,.9)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+    .kpi-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:11px 13px}
+    .kpi-label{font-size:11px;color:rgba(241,245,249,.82)}.kpi-val{font-size:18px;font-weight:800}.kpi-sub{font-size:11px;color:rgba(241,245,249,.78)}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;background:#fff;padding:6px;border-radius:12px;border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:18px}
+    .tab-btn{border:none;background:transparent;color:var(--text-muted);font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;cursor:pointer}
+    .tab-btn:hover{background:var(--surface-alt)}.tab-btn.active{background:var(--primary);color:#fff}
+    .panel{display:none}.panel.active{display:block}
+    .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow-sm);margin-bottom:16px}
+    .card-title{font-size:16px;font-weight:800}.card-desc{font-size:12.5px;color:var(--text-light);margin-bottom:12px}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+    .search-input{font-size:13px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:8px;min-width:220px;flex:1;max-width:340px}
+    .chip-group{display:flex;gap:6px;flex-wrap:wrap}
+    .chip{font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--border-strong);background:#fff;color:var(--text-muted);cursor:pointer}
+    .chip.active{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:12.8px}
+    th,td{text-align:left;padding:10px 9px;border-bottom:1px solid var(--border);vertical-align:middle}
+    th{font-size:11.8px;font-weight:700;color:var(--text-muted);background:var(--surface-alt);white-space:nowrap;cursor:pointer}
+    tbody tr:hover{background:#f1f5f9;cursor:pointer}
+    .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+    .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+    .pill-cat-ec{background:var(--teal-soft);color:var(--teal)}.pill-cat-local{background:var(--primary-soft);color:var(--primary)}
+    .pill-cat-high{background:var(--amber-soft);color:var(--amber)}.pill-cat-b2b{background:var(--violet-soft);color:var(--violet)}
+    .diff-badge{display:inline-flex;font-size:11px;font-weight:700;padding:3px 7px;border-radius:6px;white-space:nowrap}
+    .diff-max{background:var(--rose-soft);color:var(--rose)}.diff-high{background:#ffedd5;color:#c2410c}
+    .diff-mid{background:var(--amber-soft);color:#b45309}.diff-low{background:var(--teal-soft);color:var(--teal)}
+    .tag{display:inline-block;font-size:11px;padding:2px 6px;margin:2px 3px 2px 0;border-radius:5px;background:#f1f5f9;color:var(--text-muted);border:1px solid #e2e8f0}
+    .tag-reg{background:var(--rose-soft);color:#be123c;border-color:#fecdd3}
+    .tag-ok{background:var(--teal-soft);color:#0f766e;border-color:#99f6e4}
+    .chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .chart-box{width:100%;overflow-x:auto}.chart-box svg{display:block;width:100%;height:auto}
+    .chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--text-muted);margin-top:8px}
+    .legend-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+    .ind-selector{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+    .ind-btn{font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;color:var(--text-muted);cursor:pointer}
+    .ind-btn.active{background:var(--text);color:#fff;border-color:var(--text)}
+    .sim-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+    .sim-stat{background:var(--surface-alt);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+    .sim-stat-label{font-size:11px;color:var(--text-light)}.sim-stat-val{font-size:18px;font-weight:800}.sim-stat-sub{font-size:11px;color:var(--text-muted)}
+    .tier-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .tier-card{border:1px solid var(--border);border-radius:12px;padding:14px;background:var(--surface-alt)}
+    .tier-card.recommended{background:var(--primary-soft);border-color:#93c5fd}
+    .tier-price{font-size:20px;font-weight:800;color:var(--primary);margin:6px 0}
+    .tier-row{display:flex;justify-content:space-between;font-size:12px;color:var(--text-muted);padding:3px 0;border-bottom:1px dashed var(--border-strong)}
+    .tier-row:last-child{border-bottom:none}
+    .detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .ind-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+    .mini-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+    .mini-m{background:var(--surface-alt);border:1px solid var(--border);border-radius:8px;padding:7px 8px}
+    .mini-m-label{font-size:10px;color:var(--text-light)}.mini-m-val{font-size:12px;font-weight:800}
+    .sub-list{padding-left:18px;font-size:12.5px;color:var(--text-muted)}.sub-list li{margin-bottom:3px}
+    .sec-label{font-size:11px;font-weight:800;color:var(--text-light);margin-bottom:4px}
+    .note-box{background:#f8fafc;border-left:4px solid var(--primary);border-radius:6px;padding:11px 14px;font-size:12.5px;color:var(--text-muted);margin-top:10px}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+    .modal-backdrop.open{display:flex}
+    .modal{background:#fff;border-radius:16px;max-width:780px;width:100%;max-height:90vh;overflow-y:auto;padding:22px 24px;box-shadow:var(--shadow-lg);position:relative}
+    .modal-close{position:absolute;top:14px;right:14px;border:none;background:#f1f5f9;width:32px;height:32px;border-radius:50%;font-size:18px;cursor:pointer}
+    .footer{text-align:center;font-size:12px;color:var(--text-light);margin-top:24px}
+    @media (max-width:900px){.kpi-grid,.sim-summary{grid-template-columns:repeat(2,1fr)}.chart-grid,.detail-grid,.tier-grid{grid-template-columns:1fr}}
+    @media (max-width:560px){.kpi-grid,.mini-metrics{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+  <div id="app" class="container">
+    <div class="lock-box">
+      <h2 style="font-size:18px;margin-bottom:8px;">レポートを読み込み中...</h2>
+      <p style="font-size:13px;color:#64748b;">URL末尾の復号キーで安全に展開しています。</p>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="detailModal"><div class="modal"><button class="modal-close" id="modalClose">×</button><div id="modalBody"></div></div></div>
+
+<script>
+const CAT_META = {
+  ec:    { label: "BtoC物販",       pillClass: "pill-cat-ec",    color: "#0d9488" },
+  local: { label: "BtoC来店・地域", pillClass: "pill-cat-local", color: "#2563eb" },
+  high:  { label: "BtoC高関与",     pillClass: "pill-cat-high",  color: "#d97706" },
+  b2b:   { label: "BtoB",           pillClass: "pill-cat-b2b",   color: "#7c3aed" }
+};
+const diffClass = v => v >= 5 ? "diff-max" : v >= 4.5 ? "diff-high" : v >= 3.5 ? "diff-mid" : "diff-low";
+
+function b64ToBytes(b64){const bin=atob(b64);const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a;}
+function b64UrlToBytes(u){let s=u.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4!==0)s+="=";return b64ToBytes(s);}
+
+async function boot(){
+  const hp = new URLSearchParams(location.hash ? location.hash.slice(1) : "");
+  let keyStr = hp.get("k") || "";
+  if(keyStr){ try{sessionStorage.setItem("ind_res_k", keyStr);}catch(_){} }
+  else { try{keyStr = sessionStorage.getItem("ind_res_k") || "";}catch(_){} }
+  if(!keyStr){
+    document.getElementById("app").innerHTML = `<div class="lock-box"><h2>閲覧キーが必要です</h2><p style="font-size:13px;color:#64748b;margin-top:6px;">共有リンク（<code>#k=...</code> 付き）から開いてください。</p></div>`;
+    return;
+  }
+  try{
+    const key = await crypto.subtle.importKey("raw", b64UrlToBytes(keyStr), {name:"AES-GCM"}, false, ["decrypt"]);
+    const resp = await fetch(`../data/industry_research.enc?t=${Date.now()}`, {cache:"no-store"});
+    if(!resp.ok) throw new Error("HTTP " + resp.status);
+    const env = await resp.json();
+    const dec = await crypto.subtle.decrypt({name:"AES-GCM", iv:b64ToBytes(env.iv)}, key, b64ToBytes(env.ct));
+    const data = JSON.parse(new TextDecoder("utf-8").decode(dec));
+    renderApp(data);
+  }catch(e){
+    document.getElementById("app").innerHTML = `<div class="lock-box"><h2>復号または読み込みに失敗しました</h2><p style="font-size:13px;color:#64748b;margin-top:6px;">リンクのキーが正しいか確認してください。</p></div>`;
+  }
+}
+
+function renderApp(DATA){
+  document.title = DATA.meta.title;
+  const INDUSTRIES = DATA.industries.map(d => ({
+    ...d,
+    cpcMid:(d.cpcMin+d.cpcMax)/2,
+    cvrMid:(d.cvrMin+d.cvrMax)/2,
+    cpaMid:(d.cpaMin+d.cpaMax)/2,
+    budgetMid:(d.budgetMin+d.budgetMax)/2,
+    annualTotal:d.monthly12.reduce((a,b)=>a+b,0)
+  }));
+  const ws = DATA.meta.ws_summary;
+
+  document.getElementById("app").innerHTML = `
+    <header class="hero">
+      <div class="hero-badges">
+        <span class="badge">日本国内 主要11業界</span>
+        <span class="badge">imozuru ${DATA.meta.imozuru_gear}</span>
+        <span class="badge">WordStream 2026 全23業界実データ接地</span>
+      </div>
+      <h1>${DATA.meta.title}</h1>
+      <p>各業界の運用特色、主要指標（CPC / CVR / CPA / CTR）の相場レンジ、運用難易度（法規制・競合性）、月ごとの広告費モデルと一次原典（imozuru保存済）を一覧比較できる共有レポートです。</p>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">国内調査対象</div><div class="kpi-val">11 業界</div><div class="kpi-sub">BtoC物販・来店・高関与・BtoB</div></div>
+        <div class="kpi-card"><div class="kpi-label">国内 CPC目安</div><div class="kpi-val">30〜2,500円</div><div class="kpi-sub">最安: EC / 最高: 金融・保険</div></div>
+        <div class="kpi-card"><div class="kpi-label">米国2026 平均CPL</div><div class="kpi-val">${ws.avg_cpl}</div><div class="kpi-sub">CTR ${ws.avg_ctr} / CPC ${ws.avg_cpc} / CVR ${ws.avg_cvr}</div></div>
+        <div class="kpi-card"><div class="kpi-label">代行手数料 標準</div><div class="kpi-val">広告費の 20%</div><div class="kpi-sub">自動入札学習: 目標CPA×30倍/月</div></div>
+      </div>
+    </header>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="table">比較一覧</button>
+      <button class="tab-btn" data-tab="charts">指標チャート</button>
+      <button class="tab-btn" data-tab="monthly">月次費用モデル</button>
+      <button class="tab-btn" data-tab="cards">業界詳細カード</button>
+      <button class="tab-btn" data-tab="sources">一次原典・WordStream全23業界</button>
+    </nav>
+    <section class="panel active" id="panel-table">
+      <div class="card">
+        <div class="card-title">業界別 指標・難易度・月額費用 比較一覧</div>
+        <div class="card-desc">行クリックで詳細モーダル表示／列見出しでソート可能。</div>
+        <div class="controls">
+          <input type="text" class="search-input" id="searchInput" placeholder="業界名・媒体・規制で検索（例: 薬機法、Instagram）" />
+          <div class="chip-group" id="categoryFilters">
+            <button class="chip active" data-cat="all">すべて</button>
+            <button class="chip" data-cat="ec">BtoC物販</button>
+            <button class="chip" data-cat="local">BtoC来店・地域</button>
+            <button class="chip" data-cat="high">BtoC高関与</button>
+            <button class="chip" data-cat="b2b">BtoB</button>
+          </div>
+        </div>
+        <div class="table-wrap"><table id="compareTable"><thead><tr>
+          <th data-sort="name">業界 ↕</th><th data-sort="category">分類</th><th data-sort="difficulty">難易度 ↕</th>
+          <th data-sort="cpcMid">CPC目安（検索） ↕</th><th data-sort="cvrMid">CVR目安 ↕</th><th data-sort="cpaMid">CPA目安（検索） ↕</th>
+          <th data-sort="budgetMid">月額媒体費目安 ↕</th><th>主な規制・リスク</th><th>主力媒体</th>
+        </tr></thead><tbody id="compareBody"></tbody></table></div>
+      </div>
+    </section>
+    <section class="panel" id="panel-charts">
+      <div class="chart-grid">
+        <div class="card"><div class="card-title">リスティング CPC レンジ（円）</div><div class="chart-box" id="chartCpc"></div></div>
+        <div class="card"><div class="card-title">リスティング CPA レンジ（万円）</div><div class="chart-box" id="chartCpa"></div></div>
+      </div>
+      <div class="card">
+        <div class="card-title">難易度 × 月額媒体費 中央値 マップ</div>
+        <div class="card-desc">横軸: 月額媒体費中央値（万円）／縦軸: 運用難易度（1〜5）／円の大きさ: CPA中央値</div>
+        <div class="chart-box" id="chartScatter"></div>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#0d9488"></span>BtoC物販</span>
+          <span><span class="legend-dot" style="background:#2563eb"></span>BtoC来店・地域</span>
+          <span><span class="legend-dot" style="background:#d97706"></span>BtoC高関与</span>
+          <span><span class="legend-dot" style="background:#7c3aed"></span>BtoB</span>
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="panel-monthly">
+      <div class="card">
+        <div class="card-title">実際の月ごとの費用例（12ヶ月配分モデル）</div>
+        <div class="card-desc">季節要因を踏まえた媒体費モデルと規模別3プラン（代理店手数料20%例）です。</div>
+        <div class="ind-selector" id="monthlySelector"></div>
+        <div id="monthlyContent"></div>
+      </div>
+    </section>
+    <section class="panel" id="panel-cards">
+      <div class="controls"><div class="chip-group" id="cardCategoryFilters">
+        <button class="chip active" data-cat="all">すべて（11）</button>
+        <button class="chip" data-cat="ec">BtoC物販</button>
+        <button class="chip" data-cat="local">BtoC来店・地域</button>
+        <button class="chip" data-cat="high">BtoC高関与</button>
+        <button class="chip" data-cat="b2b">BtoB</button>
+      </div></div>
+      <div class="detail-grid" id="detailCardsGrid"></div>
+    </section>
+    <section class="panel" id="panel-sources">
+      <div class="card">
+        <div class="card-title">WordStream / LocaliQ 2026 実データ（全23業界）</div>
+        <div class="card-desc">imozuru保存原文 <code>wordstream-industry-benchmarks-2026.md</code> より抽出。${ws.period} / ${ws.campaigns}。${ws.note}</div>
+        <div class="table-wrap"><table><thead><tr><th>業界（英語原題）</th><th class="num">CTR</th><th class="num">CPC</th><th class="num">CVR</th><th class="num">CPL</th></tr></thead>
+          <tbody>
+            <tr style="background:#eff6ff"><td><strong>全業界平均（All Industries）</strong></td><td class="num"><strong>${ws.avg_ctr}</strong></td><td class="num"><strong>${ws.avg_cpc}</strong></td><td class="num"><strong>${ws.avg_cvr}</strong></td><td class="num"><strong>${ws.avg_cpl}</strong></td></tr>
+            ${DATA.ws2026.map(r=>`<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td></tr>`).join("")}
+          </tbody></table></div>
+      </div>
+      <div class="card">
+        <div class="card-title">imozuru（Gear 2）一次原典 取得ログ（2026-12-21 取得）</div>
+        <div class="card-desc">保存先: <code>~/research/ad-industry-research/sources/</code>（無要約原文保存・ハッシュ検証済）</div>
+        <div class="table-wrap"><table><thead><tr><th>状態</th><th>名前</th><th>公開日</th><th>サイズ</th><th>URL / 備考</th></tr></thead>
+          <tbody>${DATA.imozuru_sources.map(s=>`<tr>
+            <td><span class="tag ${s.url_state==='saved_verified'?'tag-ok':'tag-reg'}">${s.url_state==='saved_verified'?'保存済':'未取得'}</span></td>
+            <td><strong>${s.name}</strong>${s.sha256?`<div style="font-size:10px;color:#64748b">sha256: ${s.sha256}…</div>`:''}</td>
+            <td class="num">${s.published||'不明'}</td>
+            <td class="num">${s.bytes?s.bytes.toLocaleString()+' B':'-'}</td>
+            <td style="font-size:12px"><a href="${s.url}" target="_blank" rel="noopener">${s.url}</a>${s.reason?`<div style="color:#be123c">${s.reason}</div>`:''}</td>
+          </tr>`).join("")}</tbody></table></div>
+      </div>
+    </section>
+    <footer class="footer">業界別 Web広告運用 リサーチレポート（${DATA.meta.updated_at}）｜暗号化共有ページ（ads-notebook-pages）</footer>
+  `;
+
+  let tableCat="all", tableSearch="", sortKey="difficulty", sortDir=-1, selectedMonthlyId="ec", cardsCat="all";
+
+  document.querySelectorAll(".tab-btn").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("panel-"+btn.dataset.tab).classList.add("active");
+      if(btn.dataset.tab==="charts") renderCharts();
+    });
+  });
+
+  function renderTable(){
+    const q=tableSearch.trim().toLowerCase();
+    const rows=INDUSTRIES.filter(d=>{
+      if(tableCat!=="all" && d.category!==tableCat) return false;
+      if(!q) return true;
+      return [d.name,d.summary,d.cvDef,...d.channels,...d.regulations].join(" ").toLowerCase().includes(q);
+    }).sort((a,b)=> typeof a[sortKey]==="string" ? a[sortKey].localeCompare(b[sortKey],"ja")*sortDir : (a[sortKey]-b[sortKey])*sortDir);
+    const tb=document.getElementById("compareBody");
+    tb.innerHTML=rows.map(d=>{const cm=CAT_META[d.category];return `<tr data-id="${d.id}">
+      <td><strong>${d.name}</strong><div style="font-size:11px;color:#64748b">${d.cvDef}</div></td>
+      <td><span class="pill ${cm.pillClass}">${cm.label}</span></td>
+      <td><span class="diff-badge ${diffClass(d.difficulty)}">${d.difficulty.toFixed(1)}/5（${d.difficultyLabel}）</span></td>
+      <td class="num">${d.cpcMin}〜${d.cpcMax}円</td><td class="num">${d.cvrMin.toFixed(1)}〜${d.cvrMax.toFixed(1)}%</td>
+      <td class="num">${d.cpaMin/1000}千〜${d.cpaMax/1000}千円</td><td class="num"><strong>${d.budgetMin}〜${d.budgetMax}万円</strong></td>
+      <td>${d.regulations.slice(0,2).map(r=>`<span class="tag tag-reg">${r}</span>`).join("")}</td>
+      <td>${d.channels.slice(0,2).map(c=>`<span class="tag">${c}</span>`).join("")}</td></tr>`;}).join("");
+    tb.querySelectorAll("tr").forEach(tr=>tr.addEventListener("click",()=>openModal(tr.dataset.id)));
+  }
+
+  document.getElementById("searchInput").addEventListener("input",e=>{tableSearch=e.target.value;renderTable();});
+  document.querySelectorAll("#categoryFilters .chip").forEach(c=>c.addEventListener("click",()=>{
+    document.querySelectorAll("#categoryFilters .chip").forEach(x=>x.classList.remove("active"));c.classList.add("active");tableCat=c.dataset.cat;renderTable();
+  }));
+  document.querySelectorAll("#compareTable th[data-sort]").forEach(th=>th.addEventListener("click",()=>{
+    const k=th.dataset.sort; if(sortKey===k) sortDir*=-1; else{sortKey=k;sortDir=k==="name"?1:-1;} renderTable();
+  }));
+
+  function makeRangeChartSVG(id,items,maxVal,fmt){
+    const w=560,rowH=34,pL=148,pR=84,pT=14,pB=30,h=pT+items.length*rowH+pB,pw=w-pL-pR;
+    const x=v=>pL+(v/maxVal)*pw;
+    let ticks="";
+    for(let i=0;i<=4;i++){const tv=(maxVal/4)*i,tx=x(tv);ticks+=`<line x1="${tx}" y1="${pT}" x2="${tx}" y2="${h-pB}" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="${tx}" y="${h-10}" font-size="10.5" fill="#64748b" text-anchor="middle">${fmt(tv)}</text>`;}
+    const bars=items.map((d,i)=>{const cy=pT+i*rowH+rowH/2,x1=x(d.min),x2=x(d.max),col=CAT_META[d.category].color;return `<text x="${pL-8}" y="${cy+4}" font-size="11.5" fill="#1e293b" text-anchor="end" font-weight="600">${d.name}</text><line x1="${x1}" y1="${cy}" x2="${x2}" y2="${cy}" stroke="${col}" stroke-width="10" stroke-linecap="round" opacity=".88"/><circle cx="${x1}" cy="${cy}" r="3.5" fill="#fff" stroke="${col}" stroke-width="2"/><circle cx="${x2}" cy="${cy}" r="3.5" fill="${col}"/><text x="${x2+8}" y="${cy+4}" font-size="10.5" fill="#475569">${d.label}</text>`;}).join("");
+    document.getElementById(id).innerHTML=`<svg viewBox="0 0 ${w} ${h}">${ticks}${bars}</svg>`;
+  }
+
+  function renderCharts(){
+    makeRangeChartSVG("chartCpc",[...INDUSTRIES].sort((a,b)=>b.cpcMax-a.cpcMax).map(d=>({name:d.name,category:d.category,min:d.cpcMin,max:d.cpcMax,label:`${d.cpcMin}〜${d.cpcMax}`})),2600,v=>`${Math.round(v)}円`);
+    makeRangeChartSVG("chartCpa",[...INDUSTRIES].sort((a,b)=>b.cpaMax-a.cpaMax).map(d=>({name:d.name,category:d.category,min:d.cpaMin,max:d.cpaMax,label:`${(d.cpaMin/10000).toFixed(1)}〜${(d.cpaMax/10000).toFixed(1)}万`})),52000,v=>`${(v/10000).toFixed(1)}万`);
+    const w=960,h=360,pL=62,pR=32,pT=24,pB=46,pw=w-pL-pR,ph=h-pT-pB;
+    const x=v=>pL+(v/200)*pw,y=v=>pT+((5.3-v)/3.3)*ph;
+    let g="";
+    [0,50,100,150,200].forEach(vx=>{const tx=x(vx);g+=`<line x1="${tx}" y1="${pT}" x2="${tx}" y2="${h-pB}" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="${tx}" y="${h-22}" font-size="11" fill="#64748b" text-anchor="middle">${vx}万円</text>`;});
+    [2.5,3,3.5,4,4.5,5].forEach(vy=>{const ty=y(vy);g+=`<line x1="${pL}" y1="${ty}" x2="${w-pR}" y2="${ty}" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="${pL-10}" y="${ty+4}" font-size="11" fill="#64748b" text-anchor="end">${vy.toFixed(1)}</text>`;});
+    const off={clinic:[0,-18],finance:[0,26],realestate:[0,-22],b2b_saas:[0,22],legal:[0,-18],hr:[0,22],beauty_salon:[0,-16],travel:[0,20],ec:[0,-20],education:[0,20],restaurant:[12,-16]};
+    const pts=INDUSTRIES.map(d=>{const cx=x(d.budgetMid),cy=y(d.difficulty),r=Math.max(9,Math.min(26,d.cpaMid/1200)),col=CAT_META[d.category].color,[ox,oy]=off[d.id]||[0,-18];return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" opacity=".72" stroke="#fff" stroke-width="2"/><text x="${cx+ox}" y="${cy+oy}" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">${d.name}</text>`;}).join("");
+    document.getElementById("chartScatter").innerHTML=`<svg viewBox="0 0 ${w} ${h}">${g}${pts}</svg>`;
+  }
+
+  function makeMonthlySVG(arr,color){
+    const w=860,h=220,pL=48,pR=16,pT=22,pB=32,pw=w-pL-pR,ph=h-pT-pB,maxV=Math.max(...arr)*1.15,bw=pw/12;
+    let out="";
+    for(let g=0;g<=3;g++){const gv=Math.round(maxV/3*g),gy=pT+ph-(gv/maxV)*ph;out+=`<line x1="${pL}" y1="${gy}" x2="${w-pR}" y2="${gy}" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="${pL-6}" y="${gy+4}" font-size="10.5" fill="#64748b" text-anchor="end">${gv}万</text>`;}
+    arr.forEach((v,i)=>{const bh=(v/maxV)*ph,bx=pL+i*bw+bw*0.18,by=pT+ph-bh,pk=v>=Math.max(...arr)*0.88;out+=`<rect x="${bx}" y="${by}" width="${bw*0.64}" height="${bh}" rx="5" fill="${pk?'#e11d48':color}" opacity=".86"/><text x="${bx+bw*0.32}" y="${by-5}" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">${v}</text><text x="${bx+bw*0.32}" y="${h-11}" font-size="11" fill="#475569" text-anchor="middle">${i+1}月</text>`;});
+    return `<svg viewBox="0 0 ${w} ${h}">${out}</svg>`;
+  }
+
+  function renderMonthly(){
+    const box=document.getElementById("monthlySelector");
+    box.innerHTML=INDUSTRIES.map(d=>`<button class="ind-btn ${d.id===selectedMonthlyId?'active':''}" data-id="${d.id}">${d.name}</button>`).join("");
+    box.querySelectorAll(".ind-btn").forEach(b=>b.addEventListener("click",()=>{selectedMonthlyId=b.dataset.id;renderMonthly();}));
+    const d=INDUSTRIES.find(x=>x.id===selectedMonthlyId),col=CAT_META[d.category].color,pk=Math.max(...d.monthly12);
+    const pkM=d.monthly12.map((v,i)=>v===pk?`${i+1}月`:null).filter(Boolean).join("・");
+    document.getElementById("monthlyContent").innerHTML=`
+      <div class="sim-summary">
+        <div class="sim-stat"><div class="sim-stat-label">年間媒体費モデル</div><div class="sim-stat-val">${d.annualTotal.toLocaleString()}万円</div><div class="sim-stat-sub">手数料20%込 ${Math.round(d.annualTotal*1.2).toLocaleString()}万円</div></div>
+        <div class="sim-stat"><div class="sim-stat-label">月平均媒体費</div><div class="sim-stat-val">${Math.round(d.annualTotal/12)}万円</div><div class="sim-stat-sub">目安 ${d.budgetMin}〜${d.budgetMax}万円</div></div>
+        <div class="sim-stat"><div class="sim-stat-label">ピーク月（赤）</div><div class="sim-stat-val">${pkM}</div><div class="sim-stat-sub">${pk}万円/月</div></div>
+        <div class="sim-stat"><div class="sim-stat-label">抑制月</div><div class="sim-stat-val">${Math.min(...d.monthly12)}万円</div><div class="sim-stat-sub">CPA ${d.cpaMin/1000}〜${d.cpaMax/1000}千円</div></div>
+      </div>
+      <div class="chart-box">${makeMonthlySVG(d.monthly12,col)}</div>
+      <div class="note-box"><strong>季節変動の背景：</strong>${d.seasonNote}</div>
+      <div class="tier-grid">${d.tiers.map(t=>{const fee=Math.round(t.media*0.2);return `<div class="tier-card ${t.rec?'recommended':''}"><strong>${t.name}</strong><div class="tier-price">計 ${t.media+fee}万円<span style="font-size:12px;color:#475569">/月</span></div><div class="tier-row"><span>媒体費</span><strong>${t.media}万円</strong></div><div class="tier-row"><span>手数料（20%例）</span><strong>${fee}万円</strong></div><div class="tier-row"><span>想定CV</span><strong>${t.estCv}</strong></div></div>`;}).join("")}</div>`;
+  }
+
+  function renderCards(){
+    const list=INDUSTRIES.filter(d=>cardsCat==="all"||d.category===cardsCat);
+    document.getElementById("detailCardsGrid").innerHTML=list.map(d=>{const cm=CAT_META[d.category];return `<article class="ind-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div><div style="display:flex;gap:6px;margin-bottom:4px"><span class="pill ${cm.pillClass}">${cm.label}</span><span class="diff-badge ${diffClass(d.difficulty)}">難易度 ${d.difficulty.toFixed(1)}</span></div><strong style="font-size:16px">${d.name}</strong></div>
+        <button class="chip" data-open="${d.id}">12ヶ月例</button>
+      </div>
+      <p style="font-size:12.8px;color:#475569">${d.summary}</p>
+      <div class="mini-metrics">
+        <div class="mini-m"><div class="mini-m-label">検索CPC</div><div class="mini-m-val">${d.cpcMin}〜${d.cpcMax}円</div></div>
+        <div class="mini-m"><div class="mini-m-label">検索CVR</div><div class="mini-m-val">${d.cvrMin}〜${d.cvrMax}%</div></div>
+        <div class="mini-m"><div class="mini-m-label">検索CPA</div><div class="mini-m-val">${d.cpaMin/1000}〜${d.cpaMax/1000}千</div></div>
+        <div class="mini-m"><div class="mini-m-label">月額媒体費</div><div class="mini-m-val">${d.budgetMin}〜${d.budgetMax}万</div></div>
+      </div>
+      <div><div class="sec-label">難易度理由</div><ul class="sub-list">${d.difficultyReasons.map(r=>`<li>${r}</li>`).join("")}</ul></div>
+      <div>${d.channels.map(c=>`<span class="tag">${c}</span>`).join("")}${d.regulations.map(r=>`<span class="tag tag-reg">${r}</span>`).join("")}</div>
+    </article>`;}).join("");
+    document.querySelectorAll("#detailCardsGrid [data-open]").forEach(b=>b.addEventListener("click",()=>openModal(b.dataset.open)));
+  }
+
+  document.querySelectorAll("#cardCategoryFilters .chip").forEach(c=>c.addEventListener("click",()=>{
+    document.querySelectorAll("#cardCategoryFilters .chip").forEach(x=>x.classList.remove("active"));c.classList.add("active");cardsCat=c.dataset.cat;renderCards();
+  }));
+
+  function openModal(id){
+    const d=INDUSTRIES.find(x=>x.id===id); if(!d) return; const cm=CAT_META[d.category];
+    document.getElementById("modalBody").innerHTML=`
+      <div style="display:flex;gap:8px;margin-bottom:6px"><span class="pill ${cm.pillClass}">${cm.label}</span><span class="diff-badge ${diffClass(d.difficulty)}">難易度 ${d.difficulty.toFixed(1)}/5</span></div>
+      <h2 style="font-size:21px;font-weight:800;margin-bottom:6px">${d.name}</h2>
+      <p style="font-size:13px;color:#475569;margin-bottom:12px">${d.summary}</p>
+      <div class="note-box" style="margin-bottom:12px"><strong>Meta広告（参考）：</strong>CTR ${d.metaMetrics.ctr} ／ CPC ${d.metaMetrics.cpc} ／ CPA ${d.metaMetrics.cpa}<br/><strong>CV定義・比較注記：</strong>${d.cvDef}（${d.ctrNote}）</div>
+      <div class="sec-label">月ごとの費用配分モデル（年間 ${d.annualTotal.toLocaleString()}万円）</div>
+      <div class="chart-box">${makeMonthlySVG(d.monthly12,cm.color)}</div>
+      <p style="font-size:12px;color:#64748b;margin:4px 0 12px">${d.seasonNote}</p>
+      <div class="sec-label">運用ポイント</div><ul class="sub-list">${d.tips.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+    document.getElementById("detailModal").classList.add("open");
+  }
+
+  document.getElementById("modalClose").addEventListener("click",()=>document.getElementById("detailModal").classList.remove("open"));
+  document.getElementById("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")document.getElementById("detailModal").classList.remove("open");});
+
+  renderTable(); renderMonthly(); renderCards();
+}
+boot();
+</script>
+</body>
+</html>
