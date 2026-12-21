@@ -5,48 +5,19 @@
 <meta name="robots" content="noindex,nofollow,noarchive"/>
 <meta name="referrer" content="no-referrer"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Report Viewer</title>
-<style id="shell-css">
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif;
-    background: #F1F5F9;
-    color: #1E293B;
-  }
-  .gate-wrap {
-    max-width: 520px;
-    margin: 72px auto;
-    padding: 0 16px;
-  }
-  .gate-card {
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 14px;
-    padding: 26px 28px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-  }
-  .gate-card h2 {
-    margin: 0 0 10px 0;
-    font-size: 18px;
-    color: #0F172A;
-  }
-  .gate-card p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.6;
-    color: #475569;
-  }
+<title>広告レポートノート</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #e3eff7; font-family: "Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif; color: #1c313f; }
+  .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .gate-card { max-width: 440px; width: 100%; background: #fff; border: 1.5px solid #c9e0ef; border-top: 5px solid #6bc1ea; border-radius: 10px; padding: 24px 22px; box-shadow: 4px 4px 0 #c9e0ef; }
+  .gate-card h2 { margin: 0 0 8px; font-size: 17px; }
+  .gate-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #4c6475; }
 </style>
 <style id="app-css"></style>
 </head>
-<body>
+<body class="theme-muratsu">
 <div id="app-root">
-  <div class="gate-wrap">
-    <div class="gate-card">
-      <h2>レポートを読み込んでいます...</h2>
-      <p>暗号化データを検証しています。</p>
-    </div>
-  </div>
+  <div class="gate-wrap"><div class="gate-card"><h2>ノートを読み込んでいます...</h2><p>暗号化データを検証しています。</p></div></div>
 </div>
 <script>
 (function() {
@@ -56,44 +27,44 @@
     for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
     return arr;
   }
-  function b64UrlToBytes(b64u) {
-    let s = b64u.trim().replace(/-/g, "+").replace(/_/g, "/");
+  function b64UrlToBytes(u) {
+    let s = u.trim().replace(/-/g, "+").replace(/_/g, "/");
     while (s.length % 4 !== 0) s += "=";
     return b64ToBytes(s);
   }
   async function boot() {
     const root = document.getElementById("app-root");
-    const hashStr = window.location.hash ? window.location.hash.slice(1) : "";
-    const params = new URLSearchParams(hashStr);
+    const params = new URLSearchParams(window.location.hash ? window.location.hash.slice(1) : "");
     let keyStr = params.get("k") || "";
-    const storageKey = "ads_rep_k_overtouching-report-20261221";
+    const sk = "ads_rep_k_overtouching-report-20261221";
     if (keyStr) {
-      try { sessionStorage.setItem(storageKey, keyStr); } catch (_) {}
+      try { sessionStorage.setItem(sk, keyStr); } catch (_) {}
     } else if (!window.location.hash) {
-      try { keyStr = sessionStorage.getItem(storageKey) || ""; } catch (_) {}
+      try { keyStr = sessionStorage.getItem(sk) || ""; } catch (_) {}
     }
     if (!keyStr) {
-      root.innerHTML = '<div class="gate-wrap"><div class="gate-card"><h2>閲覧キーが必要です</h2><p>このレポートは暗号化保護されています。共有された専用リンク（末尾に #k=... が付いたURL）から開いてください。</p></div></div>';
+      root.innerHTML = '<div class="gate-wrap"><div class="gate-card"><h2>閲覧キーが必要です</h2><p>共有された専用リンク（末尾に #k=... が付いたURL）から開いてください。</p></div></div>';
       return;
     }
     try {
       const rawKey = b64UrlToBytes(keyStr);
-      if (rawKey.length !== 32) throw new Error("Invalid key length");
-      const cryptoKey = await window.crypto.subtle.importKey("raw", rawKey, { name: "AES-GCM" }, false, ["decrypt"]);
+      if (rawKey.length !== 32) throw new Error("len");
+      const ck = await crypto.subtle.importKey("raw", rawKey, { name: "AES-GCM" }, false, ["decrypt"]);
       const resp = await fetch("../data/overtouching_report_20261221.enc?t=" + Date.now(), { cache: "no-store" });
-      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      if (!resp.ok) throw new Error("http");
       const env = await resp.json();
-      const decBuf = await window.crypto.subtle.decrypt(
-        { name: "AES-GCM", iv: b64ToBytes(env.iv) },
-        cryptoKey,
-        b64ToBytes(env.ct)
-      );
-      const payload = JSON.parse(new TextDecoder("utf-8").decode(decBuf));
-      document.title = payload.title || "Report";
+      const dec = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(env.iv) }, ck, b64ToBytes(env.ct));
+      const payload = JSON.parse(new TextDecoder("utf-8").decode(dec));
+      document.title = payload.title || "広告レポートノート";
       document.getElementById("app-css").textContent = payload.css || "";
       root.innerHTML = payload.html || "";
-    } catch (err) {
-      root.innerHTML = '<div class="gate-wrap"><div class="gate-card"><h2>データの復号に失敗しました</h2><p>閲覧キーが無効か、リンクが途中で切れています。共有された最新のリンクから再度開いてください。</p></div></div>';
+      if (payload.js) {
+        const s = document.createElement("script");
+        s.textContent = payload.js;
+        document.body.appendChild(s);
+      }
+    } catch (e) {
+      root.innerHTML = '<div class="gate-wrap"><div class="gate-card"><h2>データの復号に失敗しました</h2><p>閲覧キーが無効か、リンクが途中で切れています。</p></div></div>';
     }
   }
   boot();
