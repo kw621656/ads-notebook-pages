@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Executive Visual Report</title>
+<style>
+  :root {
+    --bg: #F1F5F9;
+    --card: #FFFFFF;
+    --text: #0F172A;
+    --sub: #475569;
+    --muted: #64748B;
+    --border: #E2E8F0;
+    --good-bg: #ECFDF5;
+    --good-soft: #F0FDFA;
+    --good-border: #5EEAD4;
+    --good-main: #0D9488;
+    --good-dark: #064E3B;
+    --alert-bg: #FEF2F2;
+    --alert-soft: #FFF5F5;
+    --alert-border: #FCA5A5;
+    --alert-main: #DC2626;
+    --alert-dark: #7F1D1D;
+    --amber-bg: #FFFBEB;
+    --amber-border: #FBBF24;
+    --amber-main: #D97706;
+    --amber-dark: #78350F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Yu Gothic UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .nav-tabs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.08);
+    color: #E2E8F0;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.18s ease;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+  .tab-btn.active { background: #FFFFFF; color: #0F172A; border-color: #FFFFFF; }
+  .tab-btn.tab-good.active  { background: #10B981; color: #fff; border-color: #10B981; }
+  .tab-btn.tab-alert.active { background: #EF4444; color: #fff; border-color: #EF4444; }
+  .action-btns { display: flex; gap: 8px; align-items: center; }
+  .util-btn {
+    appearance: none;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .util-btn:hover { background: rgba(255,255,255,0.22); }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 56px; display: flex; flex-direction: column; gap: 26px; }
+  .sec-block {
+    border-radius: 22px;
+    padding: 26px 24px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    border: 1.5px solid var(--border);
+  }
+  .sec-overview { background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%); }
+  .sec-good {
+    background: linear-gradient(135deg, #ECFEFF 0%, #ECFDF5 55%, #F0FDFA 100%);
+    border-color: #6EE7B7;
+  }
+  .sec-alert {
+    background: linear-gradient(135deg, #FFF5F5 0%, #FEF2F2 55%, #FFFBEB 100%);
+    border-color: #FCA5A5;
+  }
+  .sec-action { background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%); }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .pill-navy  { background: #1E293B; }
+  .pill-good  { background: linear-gradient(90deg, #0D9488, #059669); }
+  .pill-alert { background: linear-gradient(90deg, #DC2626, #EA580C); }
+  .pill-plan  { background: linear-gradient(90deg, #0F766E, #1E3A8A); }
+
+  .sec-title { font-size: clamp(20px, 2.5vw, 27px); font-weight: 900; letter-spacing: -0.01em; line-height: 1.28; }
+  .sec-good .sec-title  { color: var(--good-dark); }
+  .sec-alert .sec-title { color: var(--alert-dark); }
+  .sec-sub { font-size: 13.5px; color: var(--sub); font-weight: 700; margin-top: 4px; }
+
+  .grid-2 { display: grid; grid-template-columns: 5fr 6fr; gap: 20px; margin-top: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 16px; }
+
+  .card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  }
+  .card-good { border: 2px solid var(--good-border); box-shadow: 0 6px 18px rgba(13, 148, 136, 0.08); }
+  .card-good-soft { background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 100%); border: 2px solid #34D399; }
+  .card-alert { border: 2px solid var(--alert-border); box-shadow: 0 6px 18px rgba(220, 38, 38, 0.08); }
+  .card-alert-soft { background: linear-gradient(180deg, #FEF2F2 0%, #FFFFFF 100%); border: 2px solid #F87171; }
+  .card-amber { background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%); border: 2px solid var(--amber-border); }
+
+  .tag { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+  .tag-good  { background: #CCFBF1; color: #0F766E; }
+  .tag-alert { background: #FEE2E2; color: #B91C1C; }
+  .tag-amber { background: #FEF3C7; color: #B45309; }
+  .tag-slate { background: #E2E8F0; color: #334155; }
+
+  .gauge-wrap { display: flex; align-items: center; gap: 18px; margin: 14px 0; }
+  .mini-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+  .mini-box { background: #F8FAFC; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+  .big-yen { font-size: 24px; font-weight: 900; color: var(--text); line-height: 1.15; margin: 3px 0; }
+
+  .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+  .bullet-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; }
+  .dot-icon {
+    width: 22px; height: 22px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 900;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .dot-good  { background: #10B981; }
+  .dot-alert { background: #EF4444; }
+  .dot-amber { background: #D97706; }
+
+  .chart-box-good { background: #F0FDFA; border: 1px solid #99F6E4; border-radius: 12px; padding: 14px; margin-top: 14px; }
+  .bar-track { height: 15px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+  .bar-fill-muted { height: 100%; background: #94A3B8; border-radius: 999px; }
+  .bar-fill-good  { height: 100%; background: linear-gradient(90deg, #0D9488, #10B981); border-radius: 999px; }
+  .kpi-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed #99F6E4; }
+  .kpi-val { font-size: 28px; font-weight: 900; color: #0F766E; line-height: 1.1; }
+
+  .funnel-row { display: grid; grid-template-columns: 125px 1fr; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .donut-row { display: flex; align-items: center; gap: 16px; margin: 14px 0; }
+
+  details.data-acc {
+    margin-top: 18px;
+    background: #FFFFFF;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+  }
+  details.data-acc summary {
+    padding: 14px 18px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    background: #F8FAFC;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tbl-wrap { overflow-x: auto; padding: 0 16px 16px; }
+  table.clean-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; }
+  table.clean-tbl th, table.clean-tbl td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  table.clean-tbl th { color: var(--sub); font-weight: 800; background: #F8FAFC; }
+
+  .foot-card {
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #0F172A;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 960px) {
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .sec-block { padding: 20px 16px; }
+  }
+  @media (max-width: 560px) {
+    .gauge-wrap, .donut-row { flex-direction: column; align-items: flex-start; }
+    .mini-split { grid-template-columns: 1fr; }
+    .funnel-row { grid-template-columns: 1fr; gap: 4px; }
+  }
+  @media print {
+    .topbar, .toast { display: none !important; }
+    body { background: #fff; }
+    .wrap { max-width: 100%; padding: 0; gap: 16px; }
+    .sec-block { break-inside: avoid; box-shadow: none; }
+    .hidden { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar" id="topbar" style="display:none">
+  <div class="topbar-inner">
+    <div class="nav-tabs" id="nav-tabs">
+      <button class="tab-btn active" data-sec="all">すべて表示</button>
+      <button class="tab-btn" data-sec="s1">① 全体総括（緩急対比）</button>
+      <button class="tab-btn tab-good" data-sec="s2">② ここがイイ！（好調3選）</button>
+      <button class="tab-btn tab-alert" data-sec="s3">③ ここがダメ！（課題・損失）</button>
+      <button class="tab-btn" data-sec="s4">④ 要因判定＆改善3ステップ</button>
+    </div>
+    <div class="action-btns">
+      <button class="util-btn" id="btn-copy">🔗 共有リンクをコピー</button>
+      <button class="util-btn" id="btn-print">🖨 印刷 / PDF</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="root">
+  <div class="card" style="padding:36px;text-align:center;color:#64748B;font-weight:700;">読み込み中...</div>
+</main>
+<div class="toast" id="toast">共有リンクをコピーしました</div>
+
+<script>
+let DATA = null;
+let SHARE_URL_OVERRIDE = "";
+
+function esc(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2300);
+}
+
+function renderReport(shareUrlOverride) {
+  SHARE_URL_OVERRIDE = shareUrlOverride || '';
+  document.title = DATA.meta.clinic + '｜' + DATA.meta.badge;
+  document.getElementById('topbar').style.display = 'block';
+
+  const m = DATA.meta;
+  const oc = DATA.overview_contrast;
+  const gs = DATA.good_section;
+  const as = DATA.alert_section;
+  const act = DATA.action_section;
+  const dt = DATA.detail_table;
+  const fn = DATA.footnotes;
+
+  const arcLen = Math.round((m.score / m.score_max) * 220);
+  const donutCirc = Math.round(2 * Math.PI * 44);
+  const donutDash = Math.round((as.brand_donut.pct / 100) * donutCirc);
+
+  const s1Html = `
+    <section class="sec-block sec-overview" id="sec-s1">
+      <span class="pill pill-navy">${esc(m.badge)}｜${esc(m.clinic)}</span>
+      <h1 class="sec-title">${esc(m.title)}</h1>
+      <p class="sec-sub">${esc(m.subtitle)}</p>
+
+      <div class="grid-2">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+              <span class="tag tag-slate">自社運用2か月目 シビア採点</span>
+              <span style="font-size:13px;font-weight:900;color:var(--sub);">2媒体合計消化：<strong style="color:var(--text);font-size:15px;">${esc(m.total_spend)}円</strong></span>
+            </div>
+            <div class="gauge-wrap">
+              <svg width="176" height="108" viewBox="0 0 180 110" style="flex-shrink:0;">
+                <defs>
+                  <linearGradient id="gGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#EF4444"/>
+                    <stop offset="55%" stop-color="#F59E0B"/>
+                    <stop offset="100%" stop-color="#10B981"/>
+                  </linearGradient>
+                </defs>
+                <path d="M 20 95 A 70 70 0 0 1 160 95" fill="none" stroke="#E2E8F0" stroke-width="18" stroke-linecap="round"/>
+                <path d="M 20 95 A 70 70 0 0 1 160 95" fill="none" stroke="url(#gGrad)" stroke-width="18" stroke-linecap="round" stroke-dasharray="${arcLen} 220"/>
+                <text x="85" y="80" text-anchor="middle" font-size="38" font-weight="900" fill="#D97706">${esc(m.score)}</text>
+                <text x="114" y="80" text-anchor="start" font-size="13" font-weight="800" fill="#64748B">/${esc(m.score_max)}点</text>
+                <text x="90" y="103" text-anchor="middle" font-size="11" font-weight="800" fill="#475569">${esc(m.score_caption)}</text>
+              </svg>
+              <div>
+                <div style="font-size:15.5px;font-weight:900;color:var(--text);margin-bottom:6px;">${esc(m.score_headline)}</div>
+                <p style="font-size:13px;color:var(--sub);font-weight:600;">${esc(m.score_desc)}</p>
+              </div>
+            </div>
+            <div class="mini-split">
+              ${m.media_split.map(ms => `
+                <div class="mini-box">
+                  <div style="font-size:11.5px;font-weight:800;color:var(--muted);">${esc(ms.name)}</div>
+                  <div class="big-yen">${esc(ms.spend)}<span style="font-size:13px;margin-left:2px;">円</span></div>
+                  <div style="font-size:11.5px;color:var(--sub);font-weight:700;">${esc(ms.sub)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="background:#FFF8F6;border:1.5px solid #FECACA;border-radius:14px;padding:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <span style="font-size:13px;font-weight:900;color:#991B1B;">${esc(m.cv_reality.title)}</span>
+              <span class="tag tag-alert">${esc(m.cv_reality.alert_tag)}</span>
+            </div>
+            <div style="display:flex;height:32px;border-radius:8px;overflow:hidden;font-size:12px;font-weight:900;color:#fff;">
+              ${m.cv_reality.segments.map(sg => `
+                <div style="width:${sg.pct}%;background:${sg.color};display:flex;align-items:center;justify-content:center;white-space:nowrap;padding:0 4px;">${esc(sg.label)}</div>
+              `).join('')}
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;margin-top:8px;font-size:11.5px;color:var(--sub);font-weight:700;">
+              ${m.cv_reality.segments.map(sg => `<div>${esc(sg.note)}</div>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card card-good-soft">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span class="pill pill-good" style="margin:0;">${esc(oc.good.pill)}</span>
+              <span style="font-size:12px;font-weight:800;color:#0F766E;">${esc(oc.good.sub)}</span>
+            </div>
+            <ul class="bullet-list">
+              ${oc.good.items.map(it => `
+                <li>
+                  <span class="dot-icon dot-good">✓</span>
+                  <div>
+                    <strong style="color:#065F46;font-size:14px;">${esc(it.head)}</strong>
+                    <div style="font-size:12.5px;color:#334155;font-weight:600;margin-top:2px;">${esc(it.body)}</div>
+                  </div>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="card card-alert-soft">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span class="pill pill-alert" style="margin:0;">${esc(oc.alert.pill)}</span>
+              <span style="font-size:12px;font-weight:800;color:#B91C1C;">${esc(oc.alert.sub)}</span>
+            </div>
+            <ul class="bullet-list">
+              ${oc.alert.items.map(it => `
+                <li>
+                  <span class="dot-icon dot-alert">!</span>
+                  <div>
+                    <strong style="color:#991B1B;font-size:14px;">${esc(it.head)}</strong>
+                    <div style="font-size:12.5px;color:#334155;font-weight:600;margin-top:2px;">${esc(it.body)}</div>
+                  </div>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+
+  const s2Html = `
+    <section class="sec-block sec-good" id="sec-s2">
+      <span class="pill pill-good">${esc(gs.pill)}</span>
+      <h2 class="sec-title">${esc(gs.title)}</h2>
+      <p class="sec-sub">${esc(gs.subtitle)}</p>
+
+      <div class="grid-3">
+        ${gs.cards.map(c => `
+          <div class="card card-good" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;">
+                <span class="tag tag-good">${esc(c.tag)}</span>
+                <span style="font-size:12px;font-weight:900;color:#059669;white-space:nowrap;">${esc(c.rank)}</span>
+              </div>
+              <h3 style="font-size:17.5px;font-weight:900;color:var(--good-dark);line-height:1.35;margin-bottom:8px;">${esc(c.headline)}</h3>
+              <p style="font-size:13px;color:#334155;font-weight:600;">${esc(c.desc)}</p>
+              <div style="margin-top:12px;background:#ECFDF5;border-radius:10px;padding:10px 12px;font-size:12px;font-weight:700;color:#065F46;">
+                💡 <strong>好調の理由：</strong>${esc(c.why)}
+              </div>
+            </div>
+
+            <div class="chart-box-good">
+              <div style="font-size:12px;font-weight:900;color:#0F766E;margin-bottom:10px;">▼ ${esc(c.chart_title)}</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${c.bars.map(b => `
+                  <div>
+                    <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:${b.tone === 'good' ? '900' : '700'};color:${b.tone === 'good' ? '#0F766E' : '#475569'};gap:8px;">
+                      <span>${esc(b.label)}</span><span>${esc(b.val)}</span>
+                    </div>
+                    <div class="bar-track">
+                      <div class="${b.tone === 'good' ? 'bar-fill-good' : 'bar-fill-muted'}" style="width:${b.pct}%;"></div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="kpi-pair">
+                ${c.kpis.map(k => `
+                  <div>
+                    <div style="font-size:11px;font-weight:800;color:#0F766E;">${esc(k.label)}</div>
+                    <div class="kpi-val">${esc(k.num)}<span style="font-size:13px;margin-left:2px;">${esc(k.unit)}</span></div>
+                    <div style="font-size:11px;color:var(--sub);font-weight:700;margin-top:2px;">${esc(k.note)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  `;
+
+  const s3Html = `
+    <section class="sec-block sec-alert" id="sec-s3">
+      <span class="pill pill-alert">${esc(as.pill)}</span>
+      <h2 class="sec-title">${esc(as.title)}</h2>
+      <p class="sec-sub">${esc(as.subtitle)}</p>
+
+      <div class="grid-2">
+        <div class="card card-alert" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <span class="tag tag-alert">${esc(as.funnel.tag)}</span>
+              <span style="font-size:12px;font-weight:900;color:#DC2626;">${esc(as.funnel.badge)}</span>
+            </div>
+            <h3 style="font-size:17.5px;font-weight:900;color:var(--alert-dark);line-height:1.35;">${esc(as.funnel.headline)}</h3>
+          </div>
+
+          <div>
+            ${as.funnel.steps.map(st => {
+              if (st.tone === 'zero') {
+                return `
+                  <div class="funnel-row">
+                    <div style="font-size:12.5px;font-weight:900;color:#DC2626;">${esc(st.step)}</div>
+                    <div style="background:#FEE2E2;border:1.5px dashed #EF4444;border-radius:8px;padding:8px 12px;font-size:12.5px;font-weight:900;color:#DC2626;">
+                      ${esc(st.bar_text)} ｜ ${esc(st.detail)}
+                    </div>
+                  </div>
+                `;
+              }
+              if (st.tone === 'amber') {
+                return `
+                  <div class="funnel-row">
+                    <div style="font-size:12.5px;font-weight:800;color:#B45309;">${esc(st.step)}</div>
+                    <div style="background:#FEF3C7;border:1px solid #FDE68A;border-radius:8px;height:30px;display:flex;align-items:center;overflow:hidden;">
+                      <div style="width:${st.pct}%;min-width:68px;height:100%;background:#D97706;color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${esc(st.bar_text)}</div>
+                      <span style="font-size:11.5px;font-weight:800;color:#92400E;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(st.detail)}</span>
+                    </div>
+                  </div>
+                `;
+              }
+              const bgCol = st.tone === 'slate-dark' ? '#334155' : '#475569';
+              return `
+                <div class="funnel-row">
+                  <div style="font-size:12.5px;font-weight:800;color:#334155;">${esc(st.step)}</div>
+                  <div style="background:#F1F5F9;border-radius:8px;height:30px;overflow:hidden;">
+                    <div style="width:${st.pct}%;height:100%;background:${bgCol};color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;padding:0 12px;white-space:nowrap;">
+                      ${esc(st.bar_text)} ｜ ${esc(st.detail)}
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div style="background:#FEF2F2;border-radius:10px;padding:12px;font-size:12px;font-weight:700;color:var(--alert-dark);">
+            ${esc(as.funnel.cause)}
+          </div>
+        </div>
+
+        <div class="card card-alert" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <span class="tag tag-alert">${esc(as.brand_donut.tag)}</span>
+              <span style="font-size:12px;font-weight:900;color:#DC2626;">${esc(as.brand_donut.badge)}</span>
+            </div>
+            <h3 style="font-size:17.5px;font-weight:900;color:var(--alert-dark);line-height:1.35;">${esc(as.brand_donut.headline)}</h3>
+          </div>
+
+          <div class="donut-row">
+            <svg width="128" height="128" viewBox="0 0 120 120" style="flex-shrink:0;">
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#FED7AA" stroke-width="18"/>
+              <circle cx="60" cy="60" r="44" fill="none" stroke="#DC2626" stroke-width="18" stroke-dasharray="${donutDash} ${donutCirc}" transform="rotate(-90 60 60)"/>
+              <text x="60" y="58" text-anchor="middle" font-size="22" font-weight="900" fill="#991B1B">${esc(as.brand_donut.pct)}%</text>
+              <text x="60" y="74" text-anchor="middle" font-size="9.8" font-weight="800" fill="#7F1D1D">${esc(as.brand_donut.center_label)}</text>
+            </svg>
+            <div style="display:flex;flex-direction:column;gap:10px;flex:1;">
+              ${as.brand_donut.breakdown.map(bd => `
+                <div style="background:${bd.tone === 'red' ? '#FEF2F2' : '#FFFBEB'};padding:10px 12px;border-radius:10px;border-left:4px solid ${bd.tone === 'red' ? '#DC2626' : '#F59E0B'};">
+                  <div style="font-size:13px;font-weight:900;color:var(--text);">${esc(bd.title)}</div>
+                  <div style="font-size:12px;color:var(--sub);font-weight:600;margin-top:2px;">${esc(bd.desc)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:10px;padding:12px;font-size:12px;font-weight:700;color:#92400E;">
+            ${esc(as.brand_donut.cause)}
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        ${as.losses.map(ls => `
+          <div class="card ${ls.tone === 'red' ? 'card-alert-soft' : 'card-amber'}">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="tag ${ls.tone === 'red' ? 'tag-alert' : 'tag-amber'}">${esc(ls.tag)}</span>
+              <span style="font-size:16px;font-weight:900;color:${ls.tone === 'red' ? '#DC2626' : '#D97706'};white-space:nowrap;">${esc(ls.metric)}</span>
+            </div>
+            <p style="font-size:12.5px;color:#334155;font-weight:700;">${esc(ls.desc)}</p>
+          </div>
+        `).join('')}
+      </div>
+    </section>
+  `;
+
+  const s4Html = `
+    <section class="sec-block sec-action" id="sec-s4">
+      <span class="pill pill-plan">${esc(act.pill)}</span>
+      <h2 class="sec-title">${esc(act.title)}</h2>
+      <p class="sec-sub">${esc(act.subtitle)}</p>
+
+      <div class="grid-4">
+        ${act.matrix.map(mx => {
+          const bg = mx.tone === 'good' ? '#ECFDF5' : (mx.tone === 'amber' ? '#FFFBEB' : '#FEF2F2');
+          const bd = mx.tone === 'good' ? '#34D399' : (mx.tone === 'amber' ? '#FBBF24' : '#F87171');
+          const hd = mx.tone === 'good' ? '#065F46' : (mx.tone === 'amber' ? '#92400E' : '#991B1B');
+          const tg = mx.tone === 'good' ? '#0F766E' : (mx.tone === 'amber' ? '#B45309' : '#DC2626');
+          return `
+            <div style="background:${bg};border:1.5px solid ${bd};border-radius:14px;padding:14px;">
+              <div style="font-size:12px;font-weight:900;color:${hd};">${esc(mx.signal)}</div>
+              <div style="font-size:14.5px;font-weight:900;color:${tg};margin:4px 0 6px;">${esc(mx.target)}</div>
+              <p style="font-size:12px;color:#334155;font-weight:600;">${esc(mx.desc)}</p>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="grid-3">
+        ${act.steps.map(st => {
+          const cardCls = st.tone === 'red' ? 'card-alert-soft' : (st.tone === 'amber' ? 'card-amber' : 'card-good-soft');
+          const pillStyle = st.tone === 'red' ? 'background:#DC2626;' : (st.tone === 'amber' ? 'background:#D97706;' : 'background:#0D9488;');
+          const subCol = st.tone === 'red' ? '#B91C1C' : (st.tone === 'amber' ? '#B45309' : '#0F766E');
+          const titleCol = st.tone === 'red' ? '#7F1D1D' : (st.tone === 'amber' ? '#78350F' : '#064E3B');
+          const dotCls = st.tone === 'red' ? 'dot-alert' : (st.tone === 'amber' ? 'dot-amber' : 'dot-good');
+          const goalBg = st.tone === 'red' ? '#FEE2E2' : (st.tone === 'amber' ? '#FEF3C7' : '#CCFBF1');
+          const goalCol = st.tone === 'red' ? '#991B1B' : (st.tone === 'amber' ? '#92400E' : '#0F766E');
+          return `
+            <div class="card ${cardCls}" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+                  <span class="pill" style="${pillStyle}margin:0;font-size:11px;">${esc(st.badge)}</span>
+                  <span style="font-size:12px;font-weight:900;color:${subCol};">${esc(st.sub)}</span>
+                </div>
+                <h3 style="font-size:16.5px;font-weight:900;color:${titleCol};margin-bottom:10px;">${esc(st.title)}</h3>
+                <ul class="bullet-list">
+                  ${st.items.map((it, idx) => `
+                    <li>
+                      <span class="dot-icon ${dotCls}">${idx + 1}</span>
+                      <div>
+                        <strong style="font-size:13px;color:var(--text);">${esc(it.head)}</strong>
+                        <div style="font-size:12px;color:var(--sub);font-weight:600;margin-top:2px;">${esc(it.body)}</div>
+                      </div>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+              <div style="background:${goalBg};color:${goalCol};border-radius:10px;padding:10px 12px;font-size:12px;font-weight:900;">
+                ${esc(st.goal)}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <details class="data-acc">
+        <summary>
+          <span>📊 ${esc(dt.title)}（クリックで開閉）</span>
+          <span style="font-size:12px;color:var(--muted);">詳細テーブル ▾</span>
+        </summary>
+        <div class="tbl-wrap">
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;font-weight:600;">${esc(dt.note)}</p>
+          <table class="clean-tbl">
+            <thead>
+              <tr>
+                <th>媒体</th>
+                <th>キャンペーン</th>
+                <th>月予算枠</th>
+                <th>12/1〜20 消化額</th>
+                <th>クリック / LPV</th>
+                <th>本命WEB予約</th>
+                <th>LINE / 電話</th>
+                <th>シビア評価</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${dt.rows.map(r => {
+                const tagCls = r.status === 'good' ? 'tag-good' : (r.status === 'amber' ? 'tag-amber' : 'tag-alert');
+                return `
+                  <tr>
+                    <td style="font-weight:700;">${esc(r.media)}</td>
+                    <td style="font-weight:800;">${esc(r.name)}</td>
+                    <td>${esc(r.budget)}</td>
+                    <td style="font-weight:800;">${esc(r.spend)}</td>
+                    <td>${esc(r.clicks)}</td>
+                    <td style="font-weight:800;">${esc(r.web)}</td>
+                    <td>${esc(r.sub_cv)}</td>
+                    <td><span class="tag ${tagCls}">${esc(r.verdict)}</span></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+  `;
+
+  const footHtml = `
+    <footer class="foot-card">
+      <div>${esc(fn.sources)}</div>
+      <div style="font-weight:700;color:#334155;">${esc(fn.confidence)}</div>
+      <div style="font-weight:900;color:#0F172A;">${esc(fn.disclaimer)}</div>
+    </footer>
+  `;
+
+  document.getElementById('root').innerHTML = s1Html + s2Html + s3Html + s4Html + footHtml;
+  bindUiEvents();
+}
+
+function bindUiEvents() {
+  const tabs = document.querySelectorAll('#nav-tabs .tab-btn');
+  const sections = ['s1', 's2', 's3', 's4'];
+  tabs.forEach(btn => {
+    btn.onclick = () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.getAttribute('data-sec');
+      sections.forEach(id => {
+        const el = document.getElementById('sec-' + id);
+        if (!el) return;
+        if (target === 'all' || target === id) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+  });
+
+  document.getElementById('btn-copy').onclick = async () => {
+    const urlToCopy = SHARE_URL_OVERRIDE || window.location.href;
+    try {
+      await navigator.clipboard.writeText(urlToCopy);
+      showToast('共有リンクをコピーしました');
+    } catch (_) {
+      showToast('アドレスバーからURLをコピーしてください');
+    }
+  };
+
+  document.getElementById('btn-print').onclick = () => window.print();
+}
+
+
+function b64ToBytes(b64) {
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+function b64UrlToBytes(b64u) {
+  let s = b64u.replace(/-/g, '+').replace(/_/g, '/');
+  while (s.length % 4 !== 0) s += '=';
+  return b64ToBytes(s);
+}
+async function bootEncrypted() {
+  const hashStr = window.location.hash ? window.location.hash.slice(1) : '';
+  const params = new URLSearchParams(hashStr);
+  let keyStr = params.get('k') || '';
+  if (keyStr) {
+    try { sessionStorage.setItem('muratsu_dec_eval_k', keyStr); } catch (_) {}
+  } else {
+    try { keyStr = sessionStorage.getItem('muratsu_dec_eval_k') || ''; } catch (_) {}
+  }
+  const root = document.getElementById('root');
+  if (!keyStr) {
+    root.innerHTML = '<div class="card" style="padding:42px 24px;text-align:center;"><h2 style="margin-bottom:8px;font-size:20px;">閲覧キーが必要です</h2><p style="color:#475569;">共有された専用リンク（末尾に #k=... が付いたURL）から開いてください。</p></div>';
+    return;
+  }
+  try {
+    const rawKey = b64UrlToBytes(keyStr);
+    const cryptoKey = await window.crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['decrypt']);
+    const resp = await fetch('../data/muratsu_dec_eval_202612.enc?t=' + Date.now(), { cache: 'no-store' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const env = await resp.json();
+    const decBuf = await window.crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64ToBytes(env.iv) },
+      cryptoKey,
+      b64ToBytes(env.ct)
+    );
+    DATA = JSON.parse(new TextDecoder('utf-8').decode(decBuf));
+    renderReport('');
+  } catch (e) {
+    root.innerHTML = '<div class="card" style="padding:42px 24px;text-align:center;"><h2 style="margin-bottom:8px;font-size:20px;">データの復号に失敗しました</h2><p style="color:#475569;">共有された最新のリンクから再度開いてください。</p></div>';
+  }
+}
+bootEncrypted();
+
+</script>
+</body>
+</html>
